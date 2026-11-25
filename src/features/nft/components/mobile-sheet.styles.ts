@@ -9,8 +9,8 @@ export const mobileSheet = tv({
       'text-sm font-medium whitespace-nowrap',
     ],
     buyBar: [
-      'fixed inset-x-0 bottom-0 z-40 px-6 pt-5 pb-8',
-      'rounded-t-sheet bg-card shadow-sheet',
+      '-mx-6 px-6 pt-5 pb-8 rounded-t-sheet bg-card',
+      'pinned:fixed pinned:inset-x-0 pinned:bottom-0 pinned:z-40 pinned:mx-0 pinned:shadow-sheet',
     ],
   },
 })()
