@@ -11,6 +11,14 @@ function newest(current: Nft, incoming: Nft) {
     : current
 }
 
+async function restartInFlight(queryClient: QueryClient) {
+  const filters = { queryKey: nftKeys.all, fetchStatus: 'fetching' } as const
+  const inFlight = queryClient.getQueryCache().findAll(filters)
+
+  await queryClient.cancelQueries(filters)
+  await queryClient.refetchQueries({ predicate: (query) => inFlight.includes(query) })
+}
+
 function applyUpdate(queryClient: QueryClient, nft: Nft) {
   queryClient.setQueryData<Nft>(
     nftKeys.detail(nft.id),
@@ -24,6 +32,7 @@ function applyUpdate(queryClient: QueryClient, nft: Nft) {
     (page) =>
       page && { ...page, items: page.items.map((current) => newest(current, nft)) },
   )
+  restartInFlight(queryClient)
 }
 
 export function useNftUpdates() {
@@ -35,6 +44,7 @@ export function useNftUpdates() {
       if (result.success) applyUpdate(queryClient, result.data.data)
     }
     const reconcile = () => {
+      restartInFlight(queryClient)
       queryClient.invalidateQueries({ queryKey: nftKeys.all })
     }
 

@@ -10,6 +10,7 @@ import { useSessionLifecycle } from '@/features/auth/use-session-lifecycle'
 import { useCartUpdates } from '@/features/cart/use-cart-updates'
 import { useNftUpdates } from '@/features/catalog/use-nft-updates'
 import { useOrderUpdates } from '@/features/orders/use-order-updates'
+import { useSocketConnection } from '@/lib/use-socket-connection'
 
 const AuthDialog = lazy(() => import('@/features/auth/components/auth-dialog'))
 
@@ -24,6 +25,7 @@ function RootLayout() {
   useCartUpdates()
   useOrderUpdates()
   useSessionLifecycle()
+  useSocketConnection()
   const { auth } = Route.useSearch()
   const hasBottomSheet = useIsMarket()
 
