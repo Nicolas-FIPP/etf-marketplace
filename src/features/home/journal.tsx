@@ -20,7 +20,7 @@ export function Journal() {
 
 function PostCard({ title, text, meta, image }: (typeof posts)[number]) {
   return (
-    <article className="overflow-hidden rounded-lg bg-card">
+    <article className="reveal zoom-image rounded-lg bg-card">
       <img
         src={`/nfts/${image}.webp`}
         alt=""
@@ -28,9 +28,11 @@ function PostCard({ title, text, meta, image }: (typeof posts)[number]) {
         className="h-[195px] w-full object-cover object-top"
       />
       <div className="space-y-2 px-4 py-3">
-        <p className="text-caption text-highlight">{meta}</p>
+        <p className="text-caption font-medium whitespace-pre-wrap text-muted-foreground">
+          {meta}
+        </p>
         <h3 className="text-base leading-5 font-bold">{title}</h3>
-        <p className="text-caption text-muted-foreground">{text}</p>
+        <p className="text-caption font-medium text-muted-foreground">{text}</p>
         <OutOfScope className="text-caption font-bold text-highlight">
           Ler mais →
         </OutOfScope>

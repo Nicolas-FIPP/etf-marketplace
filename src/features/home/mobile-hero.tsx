@@ -1,18 +1,26 @@
 import { Link } from '@tanstack/react-router'
 import ArrowRightIcon from '@/assets/icons/arrow-right.svg?react'
+import type { slides } from './content'
 import { Dots } from './dots'
 import { hero } from './hero.styles'
+import { useSlides } from './use-slides'
 
 export function MobileHero() {
+  const { index, slide, setIndex } = useSlides()
+
   return (
     <section className={hero.banner()}>
       <span className={hero.bubble({ class: '-top-8 -left-20' })} />
       <span className={hero.bubble({ class: '-top-2.5 left-[73px]' })} />
       <div className="relative flex justify-between px-4 pt-[5px]">
         <Copy />
-        <Artwork />
+        <Artwork {...slide} />
       </div>
-      <Dots className="absolute inset-x-0 bottom-[5px] justify-center gap-1.5 *:size-[7px]" />
+      <Dots
+        index={index}
+        onSelect={setIndex}
+        className="absolute inset-x-0 bottom-[5px] justify-center gap-1.5 *:size-[7px]"
+      />
     </section>
   )
 }
@@ -38,16 +46,17 @@ function Copy() {
   )
 }
 
-function Artwork() {
+function Artwork({ id, name, image }: (typeof slides)[number]) {
   return (
     <div className={hero.artwork()}>
       <img
-        src="/nfts/emerald-ape.webp"
-        alt="Emerald Ape, NFT em destaque"
+        key={id}
+        src={image}
+        alt={`${name}, NFT em destaque`}
         width={150}
         height={150}
         fetchPriority="high"
-        className="size-full rounded-2xl"
+        className="size-full animate-in rounded-2xl duration-500 zoom-in-95"
       />
       <img
         src="/nfts/sage-nomad.webp"

@@ -1,8 +1,11 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
 import { Dots } from './dots'
+import { useSlides } from './use-slides'
 
 export function DesktopHero() {
+  const { index, slide, setIndex } = useSlides()
+
   return (
     <section className="mt-8 hidden items-center justify-between gap-6 pl-10 lg:flex">
       <div className="max-w-[600px]">
@@ -19,16 +22,23 @@ export function DesktopHero() {
             EXPLORAR
           </Link>
         </Button>
-        <Dots className="mt-11 justify-end gap-2 *:size-2" />
+        <Dots
+          index={index}
+          onSelect={setIndex}
+          className="mt-11 justify-end gap-2 *:size-2"
+        />
       </div>
-      <img
-        src="/nfts/emerald-ape.webp"
-        alt="Emerald Ape, NFT em destaque"
-        width={450}
-        height={450}
-        fetchPriority="high"
-        className="size-[450px] rounded-art"
-      />
+      <Link to="/nfts/$id" params={{ id: slide.id }}>
+        <img
+          key={slide.id}
+          src={slide.image}
+          alt={`${slide.name}, NFT em destaque`}
+          width={450}
+          height={450}
+          fetchPriority="high"
+          className="size-[450px] animate-in rounded-art duration-500 zoom-in-95"
+        />
+      </Link>
     </section>
   )
 }
