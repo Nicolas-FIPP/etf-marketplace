@@ -28,6 +28,7 @@ const buttonVariants = cva(
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         'icon-sm': 'size-8',
         'icon-lg': 'size-10',
+        account: 'h-[35px] w-[100px] gap-1 px-1 text-base',
         cta: 'h-10 w-[140px] text-base font-bold',
         action: 'h-10 w-[130px] font-bold',
         pill: 'h-[60px] w-[196px] rounded-full text-base font-bold',
