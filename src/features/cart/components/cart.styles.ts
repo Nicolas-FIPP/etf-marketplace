@@ -14,8 +14,8 @@ export const cart = tv({
     remove:
       'justify-self-start text-primary max-lg:absolute max-lg:top-2 max-lg:right-4 lg:pl-[3px] lg:text-subtle',
     summary: [
-      'bg-card px-6 pt-6 pb-9 max-lg:shadow-sheet',
-      'max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40 max-lg:rounded-t-sheet',
+      'bg-card px-6 pt-6 pb-9 max-lg:mt-6 max-lg:rounded-sheet pinned:shadow-sheet',
+      'pinned:fixed pinned:inset-x-0 pinned:bottom-0 pinned:z-40 pinned:rounded-b-none',
       'lg:bg-transparent lg:p-0',
     ],
     couponInput: [
@@ -31,7 +31,7 @@ export const cart = tv({
       'lg:mt-6 lg:h-10 lg:rounded-sm lg:bg-primary lg:bg-none lg:text-[15px]',
     ],
     badge: [
-      'circle absolute top-0 left-[15px] size-4 bg-primary',
+      'circle animate-pop absolute top-0 left-[15px] size-4 bg-primary',
       'text-[10px] font-medium text-primary-foreground',
     ],
   },

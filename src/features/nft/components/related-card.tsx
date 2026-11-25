@@ -1,13 +1,15 @@
 import { Link } from '@tanstack/react-router'
 import { Price } from '@/components/price'
 import type { Nft } from '@/contracts/nft'
+import { nftTransition } from '@/lib/nft-transition'
 
 export function RelatedCard({ nft }: { nft: Nft }) {
   return (
     <Link to="/nfts/$id" params={{ id: nft.id }} className="block">
-      <div className="grid h-[255px] place-items-center bg-card p-1">
+      <div className="zoom-image grid h-[255px] place-items-center bg-card p-1">
         <img
           src={nft.image}
+          style={nftTransition(nft.id)}
           alt={nft.name}
           width={212}
           height={212}

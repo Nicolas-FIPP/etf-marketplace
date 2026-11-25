@@ -1,11 +1,13 @@
 import { keepPreviousData, queryOptions } from '@tanstack/react-query'
 import {
   type NftFilters,
+  type NftPage,
   nftPageSchema,
   nftSchema,
   relatedNftsSchema,
 } from '@/contracts/nft'
 import { api } from '@/lib/api'
+import { queryClient } from '@/lib/query-client'
 
 export const nftKeys = {
   all: ['nfts'] as const,
@@ -27,6 +29,13 @@ export function nftListQuery(filters: NftFilters) {
   })
 }
 
+function findListedNft(id: string) {
+  return queryClient
+    .getQueriesData<NftPage>({ queryKey: nftKeys.lists() })
+    .flatMap(([, page]) => page?.items ?? [])
+    .find((nft) => nft.id === id)
+}
+
 export function nftDetailQuery(id: string) {
   return queryOptions({
     queryKey: nftKeys.detail(id),
@@ -34,6 +43,7 @@ export function nftDetailQuery(id: string) {
       const { data } = await api.get(`/nfts/${id}`, { signal })
       return nftSchema.parse(data)
     },
+    placeholderData: findListedNft(id),
   })
 }
 

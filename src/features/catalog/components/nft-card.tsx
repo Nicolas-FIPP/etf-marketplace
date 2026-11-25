@@ -4,20 +4,27 @@ import { Price } from '@/components/price'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { Nft } from '@/contracts/nft'
 import { FavoriteButton } from '@/features/favorites/favorite-button'
+import { nftTransition } from '@/lib/nft-transition'
 import { nftCard } from './nft-card.styles'
 
-export function NftCard({ nft }: { nft: Nft }) {
+interface NftCardProps {
+  nft: Nft
+  showFavorite?: boolean
+}
+
+export function NftCard({ nft, showFavorite }: NftCardProps) {
   return (
     <article className="relative">
-      <Link to="/nfts/$id" params={{ id: nft.id }} className="block">
+      <Link to="/nfts/$id" params={{ id: nft.id }} className="group block">
         <div className={nftCard.art()}>
           <img
             src={nft.image}
+            style={nftTransition(nft.id)}
             alt={nft.name}
             width={250}
             height={250}
             loading="lazy"
-            className="aspect-square w-full max-w-[250px] rounded-2xl"
+            className={nftCard.image()}
           />
           {nft.rare && <span className={nftCard.badge()}>RARO</span>}
         </div>
@@ -34,6 +41,7 @@ export function NftCard({ nft }: { nft: Nft }) {
       <FavoriteButton
         nftId={nft.id}
         aria-label={`Favoritar ${nft.name}`}
+        data-visible={showFavorite}
         className={nftCard.favorite()}
       >
         <HeartIcon className="size-4" />

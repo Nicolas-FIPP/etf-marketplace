@@ -7,7 +7,12 @@ import { nftDetailQuery } from '@/features/catalog/queries'
 import { NftDetails } from '@/features/nft/components/nft-details'
 import { NftDetailsSkeleton } from '@/features/nft/components/nft-details-skeleton'
 
+import { queryClient } from '@/lib/query-client'
+
 export const Route = createFileRoute('/nfts/$id')({
+  loader: ({ params }) => {
+    queryClient.prefetchQuery(nftDetailQuery(params.id))
+  },
   component: NftPage,
 })
 

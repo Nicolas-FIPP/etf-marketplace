@@ -25,7 +25,9 @@ export function QuantityStepper({
         <Minus />
       </Button>
       <output aria-label="Quantidade" className="min-w-3 text-center text-xl">
-        {quantity}
+        <span key={quantity} className="inline-block animate-pop">
+          {quantity}
+        </span>
       </output>
       <Button
         size={size}
