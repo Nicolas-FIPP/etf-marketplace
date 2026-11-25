@@ -4,17 +4,17 @@ import HeartIcon from '@/assets/icons/heart-outline.svg?react'
 import { OutOfScope } from '@/components/out-of-scope'
 import type { Nft } from '@/contracts/nft'
 
-const ACTION =
-  'grid size-[35px] place-items-center rounded-full border border-border bg-card'
-
 export function MobileHero({ nft }: { nft: Nft }) {
   return (
     <div className="-mx-6 bg-secondary/40 px-7 pt-6 lg:hidden">
       <div className="flex justify-between">
-        <Link to="/" aria-label="Voltar" className={ACTION}>
+        <Link to="/" aria-label="Voltar" className="circle size-[35px] border bg-card">
           <ChevronLeft className="size-5 text-muted-foreground" />
         </Link>
-        <OutOfScope aria-label="Favoritar" className={`${ACTION} text-primary`}>
+        <OutOfScope
+          aria-label="Favoritar"
+          className="circle size-[35px] border bg-card text-primary"
+        >
           <HeartIcon className="size-4" />
         </OutOfScope>
       </div>

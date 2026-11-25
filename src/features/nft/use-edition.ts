@@ -1,19 +1,16 @@
 import { useState } from 'react'
 import type { Nft } from '@/contracts/nft'
 
-const DEFAULT_EDITION = 'fifty'
-
-function findDefault(editions: Nft['editions']) {
+function findInitialEdition({ editions, defaultEdition }: Nft) {
   const inStock = editions.filter(({ available }) => available > 0)
-  const preferred = inStock.find(({ id }) => id === DEFAULT_EDITION) ?? inStock[0]
-  return preferred?.id
+  return inStock.find(({ id }) => id === defaultEdition) ?? inStock[0]
 }
 
-export function useEdition({ editions }: Nft) {
-  const [selectedId, setSelectedId] = useState(() => findDefault(editions))
+export function useEdition(nft: Nft) {
+  const [selectedId, setSelectedId] = useState(() => findInitialEdition(nft)?.id)
   const [requested, setRequested] = useState(1)
 
-  const edition = editions.find(({ id }) => id === selectedId)
+  const edition = nft.editions.find(({ id }) => id === selectedId)
   const available = edition?.available ?? 0
 
   return {

@@ -1,51 +1,27 @@
 import { useState } from 'react'
-import SearchIcon from '@/assets/icons/search.svg?react'
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import type { Nft } from '@/contracts/nft'
-
-const VIEWS = [1, 2, 3, 4]
+import { Artwork } from './artwork'
 
 export function Gallery({ nft }: { nft: Nft }) {
-  const [selected, setSelected] = useState(2)
+  const [selected, setSelected] = useState(0)
 
   return (
     <div className="hidden gap-7 lg:flex">
       <div className="space-y-4">
-        {VIEWS.map((view) => (
+        {nft.gallery.map(({ id, src }, index) => (
           <button
-            key={view}
+            key={id}
             type="button"
-            aria-label={`Imagem ${view}`}
-            aria-pressed={view === selected}
-            onClick={() => setSelected(view)}
-            className="block size-[100px] overflow-hidden rounded-md aria-pressed:outline aria-pressed:outline-primary"
+            aria-label={`Imagem ${index + 1}`}
+            aria-pressed={index === selected}
+            onClick={() => setSelected(index)}
+            className="block rounded-md outline-primary aria-pressed:outline"
           >
-            <img src={nft.image} alt="" className="size-full" />
+            <img src={src} alt="" className="size-[100px] rounded-md" />
           </button>
         ))}
       </div>
-      <Dialog>
-        <div className="relative mt-0.5 size-[444px] rounded-md bg-card p-5">
-          <img
-            src={nft.image}
-            alt={nft.name}
-            width={404}
-            height={404}
-            fetchPriority="high"
-            className="size-full rounded-3xl"
-          />
-          <DialogTrigger
-            aria-label="Ampliar imagem"
-            className="absolute top-3 right-3 grid size-[30px] place-items-center rounded-full bg-card"
-          >
-            <SearchIcon />
-          </DialogTrigger>
-        </div>
-        <DialogContent aria-describedby={undefined} className="bg-card">
-          <DialogTitle>{nft.name}</DialogTitle>
-          <img src={nft.image} alt={nft.name} className="w-full rounded-2xl" />
-        </DialogContent>
-      </Dialog>
+      <Artwork name={nft.name} image={nft.gallery[selected]?.src ?? nft.image} />
     </div>
   )
 }

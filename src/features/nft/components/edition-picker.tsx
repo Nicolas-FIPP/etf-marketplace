@@ -1,40 +1,48 @@
-import { cn } from 'cn'
 import { useId } from 'react'
+import { tv } from 'tailwind-variants/lite'
 import type { Nft } from '@/contracts/nft'
+import type { EditionState } from '../use-edition'
+
+const option = tv({
+  base: [
+    'grid h-7 cursor-pointer place-items-center px-[5px]',
+    'rounded-[50%] border text-sm text-muted-foreground',
+    'has-checked:border-highlight has-checked:font-bold has-checked:text-highlight',
+    'has-disabled:cursor-not-allowed has-disabled:line-through has-disabled:opacity-60',
+    'has-focus-visible:outline-2',
+  ],
+})
 
 interface EditionPickerProps {
-  editions: Nft['editions']
-  selected?: string
-  onSelect: (id: string) => void
+  nft: Nft
+  edition: EditionState
 }
 
-export function EditionPicker({ editions, selected, onSelect }: EditionPickerProps) {
+export function EditionPicker({ nft, edition }: EditionPickerProps) {
   const groupName = useId()
 
   return (
     <fieldset>
-      <legend className="text-[15px] leading-4 font-bold">Edição:</legend>
+      <legend className="text-label">Edição:</legend>
       <div className="flex gap-1.5 pt-3">
-        {editions.map(({ id, name, available }) => (
-          <label
-            key={id}
-            className={cn(
-              'grid h-7 cursor-pointer place-items-center rounded-[50%] border border-border px-[5px] text-sm text-muted-foreground has-checked:border-highlight has-checked:font-bold has-checked:text-highlight has-focus-visible:outline-2',
-              available === 0 && 'cursor-not-allowed line-through opacity-60',
-            )}
-          >
-            <input
-              type="radio"
-              name={groupName}
-              className="sr-only"
-              aria-label={available === 0 ? `${name} esgotada` : name}
-              checked={id === selected}
-              disabled={available === 0}
-              onChange={() => onSelect(id)}
-            />
-            {name}
-          </label>
-        ))}
+        {nft.editions.map(({ id, name, available }) => {
+          const soldOut = available === 0
+
+          return (
+            <label key={id} className={option()}>
+              <input
+                type="radio"
+                name={groupName}
+                className="sr-only"
+                aria-label={soldOut ? `${name} esgotada` : name}
+                checked={id === edition.editionId}
+                disabled={soldOut}
+                onChange={() => edition.selectEdition(id)}
+              />
+              {name}
+            </label>
+          )
+        })}
       </div>
     </fieldset>
   )
