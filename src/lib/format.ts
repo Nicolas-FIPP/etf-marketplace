@@ -13,3 +13,7 @@ const eth = new Intl.NumberFormat('en-US', {
 export function formatEth(value: string) {
   return eth.format(value as Intl.StringNumericLiteral)
 }
+
+export function shortAddress(address: string) {
+  return `${address.slice(0, 6)}…${address.slice(-4)}`
+}
