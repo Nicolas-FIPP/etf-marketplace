@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@fontsource/roboto-mono/400.css";
+@import "@fontsource/roboto-mono/500.css";
+@import "@fontsource/roboto-mono/700.css";
+
+@theme {
+  --font-sans: "Roboto Mono", monospace;
+  --color-ink: #140d0a;
+  --color-foreground: #f5f1eb;
+  --color-primary: #d28a4c;
+  --color-accent: #e89b55;
+  --color-secondary: #b39463;
+  --color-muted: #cfb28c;
+  --color-card: #241612;
+  --color-surface: #38220f;
+  --color-border: #3f2319;
+  --color-border-soft: #55321f;
+}
+
+body {
+  @apply bg-ink font-sans text-foreground;
+}
