@@ -1,9 +1,9 @@
 import { Price } from '@/components/price'
+import { QuantityStepper } from '@/components/quantity-stepper'
 import type { Nft } from '@/contracts/nft'
 import type { EditionState } from '../use-edition'
 import { EditionPicker } from './edition-picker'
 import { PurchaseActions } from './purchase-actions'
-import { QuantityStepper } from './quantity-stepper'
 import { Rating } from './rating'
 import { ShareLinks } from './share-links'
 import { TokenInfo } from './token-info'
@@ -27,8 +27,8 @@ export function PurchasePanel({ nft, edition }: PurchasePanelProps) {
       <p className="mt-1.5 mb-3 text-body text-muted-foreground">{nft.description}</p>
       <EditionPicker nft={nft} edition={edition} />
       <div className="my-3.5 flex items-start justify-between">
-        <QuantityStepper edition={edition} />
-        <PurchaseActions nftId={nft.id} soldOut={edition.available === 0} />
+        <QuantityStepper {...edition} onChange={edition.setQuantity} />
+        <PurchaseActions nftId={nft.id} edition={edition} />
       </div>
       <TokenInfo nft={nft} />
       <ShareLinks />
