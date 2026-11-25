@@ -44,11 +44,16 @@ function Artwork() {
       <img
         src="/nfts/emerald-ape.webp"
         alt="Emerald Ape, NFT em destaque"
+        width={150}
+        height={150}
+        fetchPriority="high"
         className="size-full rounded-2xl"
       />
       <img
         src="/nfts/sage-nomad.webp"
         alt=""
+        width={58}
+        height={58}
         className="absolute -bottom-2 left-3.5 size-[58px] rounded-xl"
       />
     </div>

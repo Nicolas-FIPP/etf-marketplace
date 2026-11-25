@@ -9,6 +9,8 @@ export function RelatedCard({ nft }: { nft: Nft }) {
         <img
           src={nft.image}
           alt={nft.name}
+          width={212}
+          height={212}
           loading="lazy"
           className="w-full rounded-2xl"
         />

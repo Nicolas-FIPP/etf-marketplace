@@ -15,7 +15,7 @@ interface UserMenuProps {
   children: ReactNode
 }
 
-export function UserMenu({ user, children }: UserMenuProps) {
+export default function UserMenu({ user, children }: UserMenuProps) {
   const logout = useLogout()
 
   return (

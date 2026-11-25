@@ -16,6 +16,7 @@ export function NftCard({ nft }: { nft: Nft }) {
             alt={nft.name}
             width={250}
             height={250}
+            loading="lazy"
             className="aspect-square w-full max-w-[250px] rounded-2xl"
           />
           {nft.rare && <span className={nftCard.badge()}>RARO</span>}
