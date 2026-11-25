@@ -1,0 +1,63 @@
+import { z } from 'zod'
+
+export const collections = [
+  'digital-art',
+  'photography',
+  'music',
+  '3d-art',
+  'collectibles',
+  'generative',
+  'gaming',
+  'signatures',
+  'utility',
+] as const
+
+export const networks = ['ethereum', 'polygon', 'solana'] as const
+export const sortOptions = ['recent', 'price-asc', 'price-desc'] as const
+export const tabs = ['all', 'new', 'trending'] as const
+
+const ethSchema = z.string().regex(/^\d+(\.\d{1,18})?$/)
+
+export const editionSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  available: z.int().nonnegative(),
+})
+
+export const nftSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  creator: z.string(),
+  image: z.string(),
+  collection: z.enum(collections),
+  network: z.enum(networks),
+  price: ethSchema,
+  previousPrice: ethSchema.nullable(),
+  trending: z.boolean(),
+  listedAt: z.iso.datetime(),
+  editions: z.array(editionSchema),
+  version: z.int().positive(),
+})
+
+export const nftFiltersSchema = z.object({
+  search: z.string().optional().catch(undefined),
+  collections: z.array(z.enum(collections)).optional().catch(undefined),
+  networks: z.array(z.enum(networks)).optional().catch(undefined),
+  minPrice: ethSchema.optional().catch(undefined),
+  maxPrice: ethSchema.optional().catch(undefined),
+  tab: z.enum(tabs).default('all').catch('all'),
+  sort: z.enum(sortOptions).default('recent').catch('recent'),
+  page: z.coerce.number().int().positive().default(1).catch(1),
+})
+
+export const nftPageSchema = z.object({
+  items: z.array(nftSchema),
+  page: z.int().positive(),
+  totalPages: z.int().positive(),
+  total: z.int().nonnegative(),
+})
+
+export type Nft = z.infer<typeof nftSchema>
+export type NftFilters = z.infer<typeof nftFiltersSchema>
+export type NftPage = z.infer<typeof nftPageSchema>

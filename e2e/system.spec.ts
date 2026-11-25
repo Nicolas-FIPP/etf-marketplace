@@ -1,11 +1,5 @@
 import { expect, test } from '@playwright/test'
 
-declare global {
-  interface Window {
-    mockServer: { disconnectClients: () => void }
-  }
-}
-
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
   await expect(page.getByText('Socket: online')).toBeVisible()
