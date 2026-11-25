@@ -1,6 +1,7 @@
 import { setupWorker } from 'msw/browser'
 import { mockServer } from './control'
 import { failingHandler } from './failures'
+import { cartHandlers } from './handlers/cart'
 import { favoriteHandlers } from './handlers/favorites'
 import { nftHandlers } from './handlers/nfts'
 import { sessionHandlers } from './handlers/session'
@@ -10,6 +11,7 @@ const worker = setupWorker(
   ...nftHandlers,
   ...sessionHandlers,
   ...favoriteHandlers,
+  ...cartHandlers,
   ...realtimeHandlers,
 )
 

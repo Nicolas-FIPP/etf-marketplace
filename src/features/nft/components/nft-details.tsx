@@ -29,7 +29,7 @@ export function NftDetails({ nft }: { nft: Nft }) {
       <MobileHero nft={nft} />
       <MobileSheet nft={nft} edition={edition} />
       <DescriptionTabs nft={nft} />
-      <RelatedNfts id={nft.id} />
+      <RelatedNfts id={nft.id} title="Mais desta coleção" />
     </article>
   )
 }

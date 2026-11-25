@@ -6,7 +6,12 @@ import { RelatedCard } from './related-card'
 
 const PAGE_SIZE = 5
 
-export function RelatedNfts({ id }: { id: string }) {
+interface RelatedNftsProps {
+  id: string
+  title: string
+}
+
+export function RelatedNfts({ id, title }: RelatedNftsProps) {
   const { data: related = [] } = useQuery(relatedNftsQuery(id))
   const [page, setPage] = useState(0)
   const pages = chunk(related, PAGE_SIZE)
@@ -16,7 +21,7 @@ export function RelatedNfts({ id }: { id: string }) {
   return (
     <section className="mt-24 hidden lg:block">
       <h2 className="border-b border-secondary pb-3 text-section text-highlight">
-        Mais desta coleção
+        {title}
       </h2>
       <ul className="mt-8 grid grid-cols-5 gap-[26px]">
         {pages[page]?.map((nft) => (

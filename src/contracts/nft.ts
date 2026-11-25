@@ -16,7 +16,7 @@ export const networks = ['ethereum', 'polygon', 'solana'] as const
 export const sortOptions = ['recent', 'price-asc', 'price-desc'] as const
 export const tabs = ['all', 'new', 'trending'] as const
 
-const ethSchema = z.string().regex(/^\d+(\.\d{1,18})?$/)
+export const ethSchema = z.string().regex(/^\d+(\.\d{1,18})?$/)
 
 export const editionSchema = z.object({
   id: z.string(),
@@ -79,3 +79,4 @@ export type Network = (typeof networks)[number]
 export type Nft = z.infer<typeof nftSchema>
 export type NftFilters = z.infer<typeof nftFiltersSchema>
 export type NftPage = z.infer<typeof nftPageSchema>
+export type Edition = z.infer<typeof editionSchema>

@@ -21,6 +21,7 @@ export function getApiError(error: unknown) {
 api.interceptors.request.use((config) => {
   const authorization = bearer()
   if (authorization) config.headers.set('Authorization', authorization)
+  config.headers.set('X-Guest-Id', sessionStore.getState().guestId)
   return config
 })
 

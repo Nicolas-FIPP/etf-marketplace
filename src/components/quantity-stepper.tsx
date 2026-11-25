@@ -1,17 +1,26 @@
 import { Minus, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import type { EditionState } from '../use-edition'
 
-export function QuantityStepper({ edition }: { edition: EditionState }) {
-  const { quantity, available, setQuantity } = edition
+interface QuantityStepperProps {
+  quantity: number
+  available: number
+  onChange: (quantity: number) => void
+  size?: 'step' | 'cart-step'
+}
 
+export function QuantityStepper({
+  quantity,
+  available,
+  onChange,
+  size = 'step',
+}: QuantityStepperProps) {
   return (
     <div className="flex items-center gap-3 text-foreground">
       <Button
-        size="step"
+        size={size}
         aria-label="Diminuir quantidade"
         disabled={quantity <= 1}
-        onClick={() => setQuantity(quantity - 1)}
+        onClick={() => onChange(Math.min(quantity - 1, Math.max(available, 1)))}
       >
         <Minus />
       </Button>
@@ -19,10 +28,10 @@ export function QuantityStepper({ edition }: { edition: EditionState }) {
         {quantity}
       </output>
       <Button
-        size="step"
+        size={size}
         aria-label="Aumentar quantidade"
         disabled={quantity >= available}
-        onClick={() => setQuantity(quantity + 1)}
+        onClick={() => onChange(quantity + 1)}
       >
         <Plus />
       </Button>

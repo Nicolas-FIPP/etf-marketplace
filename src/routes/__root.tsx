@@ -6,6 +6,7 @@ import { NotFound } from '@/components/not-found'
 import { authSearchSchema } from '@/features/auth/auth-view'
 import { AuthDialog } from '@/features/auth/components/auth-dialog'
 import { useSessionLifecycle } from '@/features/auth/use-session-lifecycle'
+import { useCartUpdates } from '@/features/cart/use-cart-updates'
 import { useNftUpdates } from '@/features/catalog/use-nft-updates'
 
 export const Route = createRootRoute({
@@ -16,9 +17,12 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   useNftUpdates()
+  useCartUpdates()
   useSessionLifecycle()
   const matchRoute = useMatchRoute()
-  const hasBuyBar = Boolean(matchRoute({ to: '/nfts/$id' }))
+  const hasBottomSheet = Boolean(
+    matchRoute({ to: '/nfts/$id' }) || matchRoute({ to: '/carrinho' }),
+  )
 
   return (
     <div className="mx-auto max-w-[1248px] px-6 pb-32 lg:pb-6">
@@ -27,7 +31,7 @@ function RootLayout() {
         <Outlet />
       </main>
       <Footer />
-      {!hasBuyBar && <MobileNav />}
+      {!hasBottomSheet && <MobileNav />}
       <AuthDialog />
     </div>
   )

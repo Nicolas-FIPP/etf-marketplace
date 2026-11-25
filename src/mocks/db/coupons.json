@@ -1,0 +1,4 @@
+[
+  { "code": "KURIO10", "rate": "0.10", "expiresAt": "2099-12-31T23:59:59Z" },
+  { "code": "GENESIS20", "rate": "0.20", "expiresAt": "2026-01-01T00:00:00Z" }
+]

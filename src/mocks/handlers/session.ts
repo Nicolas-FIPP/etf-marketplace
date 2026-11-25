@@ -2,7 +2,8 @@ import { HttpStatusCode } from 'axios'
 import { mapValues } from 'es-toolkit'
 import { HttpResponse, http } from 'msw'
 import { z } from 'zod'
-import { credentialsSchema, signUpSchema } from '@/contracts/auth'
+import { credentialsSchema, signUpSchema, type User } from '@/contracts/auth'
+import { mergeCarts } from '../db/carts'
 import {
   authenticate,
   closeSession,
@@ -10,12 +11,17 @@ import {
   findConflicts,
   openSession,
 } from '../db/users'
-import { authenticated } from './auth'
+import { authenticated, findGuest } from './auth'
 import { conflict, invalid, invalidCredentials, noContent } from './responses'
 
 function fieldErrors(error: z.ZodError) {
   const { fieldErrors } = z.flattenError(error)
   return mapValues(fieldErrors as Record<string, string[]>, ([message = '']) => message)
+}
+
+function signIn(request: Request, user: User) {
+  mergeCarts(findGuest(request), user.id)
+  return openSession(user)
 }
 
 export const sessionHandlers = [
@@ -27,7 +33,7 @@ export const sessionHandlers = [
     if (Object.keys(conflicts).length > 0) return conflict(conflicts)
 
     const user = await createUser(signUp.data)
-    return HttpResponse.json(openSession(user), { status: HttpStatusCode.Created })
+    return HttpResponse.json(signIn(request, user), { status: HttpStatusCode.Created })
   }),
 
   http.post('/api/session', async ({ request }) => {
@@ -35,7 +41,7 @@ export const sessionHandlers = [
     if (!credentials.success) return invalid(fieldErrors(credentials.error))
 
     const user = await authenticate(credentials.data)
-    return user ? HttpResponse.json(openSession(user)) : invalidCredentials()
+    return user ? HttpResponse.json(signIn(request, user)) : invalidCredentials()
   }),
 
   http.get(
