@@ -10,7 +10,10 @@
     "typecheck": "tsc --noEmit",
     "lint": "biome check",
     "format": "biome check --write",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lighthouse:mobile": "lhci collect --config=lighthouse/mobile.cjs && lhci upload --config=lighthouse/mobile.cjs",
+    "lighthouse:desktop": "lhci collect --config=lighthouse/desktop.cjs && lhci upload --config=lighthouse/desktop.cjs",
+    "lighthouse": "pnpm build && pnpm lighthouse:mobile && pnpm lighthouse:desktop && node lighthouse/summary.mjs"
   },
   "dependencies": {
     "@fontsource/roboto-mono": "^5.3.0",
@@ -40,7 +43,9 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "^2.6.9",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "1",
     "@tailwindcss/vite": "4",
     "@tanstack/router-plugin": "^1.169.0",

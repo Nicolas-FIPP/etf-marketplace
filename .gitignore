@@ -5,3 +5,5 @@ playwright-report
 .env.local
 .DS_Store
 .vercel
+.lighthouseci
+lighthouse/reports/**/manifest.json
