@@ -6,36 +6,33 @@ import ScanIcon from '@/assets/icons/scan.svg?react'
 import TabBar from '@/assets/icons/tab-bar.svg?react'
 import UserIcon from '@/assets/icons/user.svg?react'
 import { OutOfScope } from '@/components/out-of-scope'
-
-const ITEM = 'pointer-events-auto grid size-11 place-items-center'
+import { mobileNav } from './mobile-nav.styles'
 
 export function MobileNav() {
   return (
-    <nav
-      aria-label="Navegação inferior"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto h-[126px] max-w-[414px] text-muted-foreground lg:hidden"
-    >
-      <TabBar className="absolute inset-x-0 bottom-0 h-[95px] w-full text-card drop-shadow-[0_-10px_15px_#0a060473]" />
-      <OutOfScope
-        aria-label="Escanear"
-        className="pointer-events-auto absolute inset-x-0 top-0 mx-auto grid size-[65px] place-items-center rounded-full bg-linear-to-b from-primary/80 to-primary text-foreground"
-      >
+    <nav aria-label="Navegação inferior" className={mobileNav.root()}>
+      <TabBar className={mobileNav.bar()} />
+      <OutOfScope aria-label="Escanear" className={mobileNav.scan()}>
         <ScanIcon />
       </OutOfScope>
       <div className="absolute inset-x-0 top-[59px] flex justify-between px-6">
         <div className="flex gap-7">
-          <Link to="/" aria-label="Início" className={`${ITEM} text-highlight`}>
+          <Link
+            to="/"
+            aria-label="Início"
+            className={mobileNav.item({ class: 'text-highlight' })}
+          >
             <HomeIcon />
           </Link>
-          <OutOfScope aria-label="Favoritos" className={ITEM}>
+          <OutOfScope aria-label="Favoritos" className={mobileNav.item()}>
             <HeartIcon />
           </OutOfScope>
         </div>
         <div className="flex gap-4">
-          <OutOfScope aria-label="Carrinho" className={ITEM}>
+          <OutOfScope aria-label="Carrinho" className={mobileNav.item()}>
             <CartIcon />
           </OutOfScope>
-          <OutOfScope aria-label="Perfil" className={ITEM}>
+          <OutOfScope aria-label="Perfil" className={mobileNav.item()}>
             <UserIcon />
           </OutOfScope>
         </div>
