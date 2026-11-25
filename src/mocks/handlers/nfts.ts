@@ -1,8 +1,7 @@
-import { HttpStatusCode } from 'axios'
 import { HttpResponse, http } from 'msw'
-import type { ApiError } from '@/contracts/error'
 import { nftFiltersSchema } from '@/contracts/nft'
 import { findNft, listNfts, listRelated } from '../db/nfts'
+import { notFound } from './responses'
 
 function readFilters(url: string) {
   const { searchParams } = new URL(url)
@@ -14,11 +13,6 @@ function readFilters(url: string) {
   })
 }
 
-function notFound() {
-  const error: ApiError = { code: 'not_found', message: 'NFT não encontrado.' }
-  return HttpResponse.json(error, { status: HttpStatusCode.NotFound })
-}
-
 export const nftHandlers = [
   http.get('/api/nfts', ({ request }) =>
     HttpResponse.json(listNfts(readFilters(request.url))),
@@ -26,11 +20,11 @@ export const nftHandlers = [
 
   http.get<{ id: string }>('/api/nfts/:id', ({ params }) => {
     const nft = findNft(params.id)
-    return nft ? HttpResponse.json(nft) : notFound()
+    return nft ? HttpResponse.json(nft) : notFound('NFT não encontrado.')
   }),
 
   http.get<{ id: string }>('/api/nfts/:id/related', ({ params }) => {
     const nft = findNft(params.id)
-    return nft ? HttpResponse.json(listRelated(nft)) : notFound()
+    return nft ? HttpResponse.json(listRelated(nft)) : notFound('NFT não encontrado.')
   }),
 ]

@@ -1,20 +1,34 @@
 import { persist } from 'zustand/middleware'
 import { createStore } from 'zustand/vanilla'
+import type { User } from '@/contracts/auth'
 import type { Nft } from '@/contracts/nft'
 import { createCatalog } from './seed'
+import users from './users.json'
+
+export interface StoredUser extends User {
+  passwordHash: string
+}
+
+interface StoredSession {
+  token: string
+  userId: string
+}
 
 interface Database {
   nfts: Nft[]
+  users: StoredUser[]
+  sessions: StoredSession[]
+  favorites: Record<string, string[]>
 }
 
 function createDatabase(): Database {
-  return { nfts: createCatalog() }
+  return { nfts: createCatalog(), users, sessions: [], favorites: {} }
 }
 
 export const db = createStore<Database>()(
   persist(createDatabase, {
     name: 'kurio-mock-db',
-    version: 3,
+    version: 4,
     migrate: createDatabase,
   }),
 )
