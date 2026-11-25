@@ -61,7 +61,7 @@ test('handles direct access to existing and unknown NFTs', async ({ page }) => {
 test('updates prices in real time and ignores stale events', async ({ page }) => {
   const card = page.getByRole('link', { name: /Emerald Ape/ })
   await page.evaluate(() => window.mockServer.changeNft('nft-1', { price: '2.5' }))
-  await expect(card).toContainText('2.5 ETH')
+  await expect(card).toContainText('2.50 ETH')
 
   await page.evaluate(async () => {
     const response = await fetch('/api/nfts/nft-1')
@@ -75,9 +75,9 @@ test('updates prices in real time and ignores stale events', async ({ page }) =>
     window.mockServer.changeNft('nft-2', { price: '3.5' })
   })
   await expect(page.getByRole('link', { name: /Sage Nomad/ }).last()).toContainText(
-    '3.5 ETH',
+    '3.50 ETH',
   )
-  await expect(card).toContainText('2.5 ETH')
+  await expect(card).toContainText('2.50 ETH')
 })
 
 test('reconciles missed updates after reconnecting', async ({ page }) => {
@@ -86,5 +86,5 @@ test('reconciles missed updates after reconnecting', async ({ page }) => {
     window.mockServer.changeNft('nft-1', { price: '4.2' })
   })
 
-  await expect(page.getByRole('link', { name: /Emerald Ape/ })).toContainText('4.2 ETH')
+  await expect(page.getByRole('link', { name: /Emerald Ape/ })).toContainText('4.20 ETH')
 })
