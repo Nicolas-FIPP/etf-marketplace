@@ -29,6 +29,12 @@ export const nftSchema = z.object({
   name: z.string(),
   description: z.string(),
   creator: z.string(),
+  series: z.string(),
+  tokenId: z.string(),
+  contract: z.string(),
+  attributes: z.array(z.string()),
+  rating: z.number().min(0).max(5),
+  reviews: z.int().nonnegative(),
   image: z.string(),
   collection: z.enum(collections),
   network: z.enum(networks),
@@ -51,6 +57,8 @@ export const nftFiltersSchema = z.object({
   sort: z.enum(sortOptions).default('recent').catch('recent'),
   page: z.coerce.number().int().positive().default(1).catch(1),
 })
+
+export const relatedNftsSchema = z.array(nftSchema)
 
 export const nftPageSchema = z.object({
   items: z.array(nftSchema),
