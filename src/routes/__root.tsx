@@ -1,7 +1,8 @@
-import { createRootRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
+import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { Footer } from '@/components/layout/footer/footer'
 import { Header } from '@/components/layout/header'
 import { MobileNav } from '@/components/layout/mobile-nav'
+import { useIsMarket } from '@/components/layout/use-is-market'
 import { NotFound } from '@/components/not-found'
 import { authSearchSchema } from '@/features/auth/auth-view'
 import { AuthDialog } from '@/features/auth/components/auth-dialog'
@@ -21,12 +22,7 @@ function RootLayout() {
   useCartUpdates()
   useOrderUpdates()
   useSessionLifecycle()
-  const matchRoute = useMatchRoute()
-  const hasBottomSheet = Boolean(
-    matchRoute({ to: '/nfts/$id' }) ||
-      matchRoute({ to: '/carrinho' }) ||
-      matchRoute({ to: '/pagamento' }),
-  )
+  const hasBottomSheet = useIsMarket()
 
   return (
     <div className="mx-auto max-w-[1248px] px-6 pb-32 lg:pb-6">
