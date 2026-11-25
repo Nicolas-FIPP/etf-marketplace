@@ -1,22 +1,67 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @import "@fontsource/roboto-mono/400.css";
 @import "@fontsource/roboto-mono/500.css";
 @import "@fontsource/roboto-mono/700.css";
 
 @theme {
   --font-sans: "Roboto Mono", monospace;
-  --color-ink: #140d0a;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-art: 20px;
+  --color-background: #140d0a;
   --color-foreground: #f5f1eb;
-  --color-primary: #d28a4c;
-  --color-accent: #e89b55;
-  --color-secondary: #b39463;
-  --color-muted: #cfb28c;
   --color-card: #241612;
-  --color-surface: #38220f;
+  --color-card-foreground: #f5f1eb;
+  --color-popover: #241612;
+  --color-popover-foreground: #f5f1eb;
+  --color-primary: #d28a4c;
+  --color-primary-foreground: #140d0a;
+  --color-secondary: #38220f;
+  --color-secondary-foreground: #f5f1eb;
+  --color-muted: #38220f;
+  --color-muted-foreground: #cfb28c;
+  --color-accent: #3f2319;
+  --color-accent-foreground: #f5f1eb;
+  --color-highlight: #e89b55;
+  --color-subtle: #b39463;
+  --color-destructive: #ff8a75;
   --color-border: #3f2319;
-  --color-border-soft: #55321f;
+  --color-input: #55321f;
+  --color-ring: #e89b55;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
 }
 
-body {
-  @apply bg-ink font-sans text-foreground;
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
 }

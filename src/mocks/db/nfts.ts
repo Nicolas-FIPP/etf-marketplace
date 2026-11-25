@@ -1,5 +1,11 @@
 import Big from 'big.js'
-import type { Nft, NftFilters, NftPage } from '@/contracts/nft'
+import {
+  collections,
+  type Nft,
+  type NftFilters,
+  type NftPage,
+  networks,
+} from '@/contracts/nft'
 import { db } from './store'
 
 const PAGE_SIZE = 9
@@ -32,19 +38,35 @@ function matches(nft: Nft, filters: NftFilters) {
   )
 }
 
-export function listNfts(filters: NftFilters): NftPage {
-  const found = db
-    .getState()
-    .nfts.filter((nft) => matches(nft, filters))
-    .sort(sorters[filters.sort])
+function countBy<Key extends 'collection' | 'network'>(
+  nfts: Nft[],
+  key: Key,
+  values: readonly Nft[Key][],
+) {
+  const entries = values.map((value) => [
+    value,
+    nfts.filter((nft) => nft[key] === value).length,
+  ])
+  return Object.fromEntries(entries) as Record<Nft[Key], number>
+}
 
-  const start = (filters.page - 1) * PAGE_SIZE
+export function listNfts(filters: NftFilters): NftPage {
+  const { nfts } = db.getState()
+  const found = nfts.filter((nft) => matches(nft, filters)).sort(sorters[filters.sort])
+
+  const totalPages = Math.max(1, Math.ceil(found.length / PAGE_SIZE))
+  const page = Math.min(filters.page, totalPages)
+  const start = (page - 1) * PAGE_SIZE
 
   return {
     items: found.slice(start, start + PAGE_SIZE),
-    page: filters.page,
-    totalPages: Math.max(1, Math.ceil(found.length / PAGE_SIZE)),
+    page,
+    totalPages,
     total: found.length,
+    facets: {
+      collections: countBy(nfts, 'collection', collections),
+      networks: countBy(nfts, 'network', networks),
+    },
   }
 }
 

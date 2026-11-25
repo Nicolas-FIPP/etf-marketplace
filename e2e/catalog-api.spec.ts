@@ -9,7 +9,7 @@ function get(page: Page, path: string) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('Socket: online')).toBeVisible()
+  await expect(page.getByRole('list', { name: 'NFTs' })).toBeVisible()
 })
 
 test('paginates the catalog', async ({ page }) => {
@@ -48,7 +48,7 @@ test('answers 404 for an unknown NFT', async ({ page }) => {
 test('keeps changes after refresh and restores them on reset', async ({ page }) => {
   await page.evaluate(() => window.mockServer.changeNft('nft-001', { price: '2.5' }))
   await page.reload()
-  await expect(page.getByText('Socket: online')).toBeVisible()
+  await expect(page.getByRole('list', { name: 'NFTs' })).toBeVisible()
   expect((await get(page, '/nfts/nft-001')).body).toMatchObject({
     price: '2.5',
     version: 2,

@@ -41,11 +41,11 @@ export const nftSchema = z.object({
 })
 
 export const nftFiltersSchema = z.object({
-  search: z.string().optional().catch(undefined),
+  search: z.coerce.string().optional().catch(undefined),
   collections: z.array(z.enum(collections)).optional().catch(undefined),
   networks: z.array(z.enum(networks)).optional().catch(undefined),
-  minPrice: ethSchema.optional().catch(undefined),
-  maxPrice: ethSchema.optional().catch(undefined),
+  minPrice: z.coerce.string().pipe(ethSchema).optional().catch(undefined),
+  maxPrice: z.coerce.string().pipe(ethSchema).optional().catch(undefined),
   tab: z.enum(tabs).default('all').catch('all'),
   sort: z.enum(sortOptions).default('recent').catch('recent'),
   page: z.coerce.number().int().positive().default(1).catch(1),
@@ -56,8 +56,14 @@ export const nftPageSchema = z.object({
   page: z.int().positive(),
   totalPages: z.int().positive(),
   total: z.int().nonnegative(),
+  facets: z.object({
+    collections: z.record(z.enum(collections), z.int()),
+    networks: z.record(z.enum(networks), z.int()),
+  }),
 })
 
+export type Collection = (typeof collections)[number]
+export type Network = (typeof networks)[number]
 export type Nft = z.infer<typeof nftSchema>
 export type NftFilters = z.infer<typeof nftFiltersSchema>
 export type NftPage = z.infer<typeof nftPageSchema>
