@@ -30,6 +30,28 @@ export function invalid(fields: Record<string, string>) {
   })
 }
 
+export function outOfStock(available: number) {
+  return respond(HttpStatusCode.Conflict, {
+    code: 'out_of_stock',
+    message:
+      available > 0 ? `Estoque insuficiente. Limite: ${available}.` : 'Edição esgotada.',
+  })
+}
+
+export function invalidCoupon() {
+  return respond(HttpStatusCode.UnprocessableEntity, {
+    code: 'invalid_coupon',
+    message: 'Código promocional inválido.',
+  })
+}
+
+export function expiredCoupon() {
+  return respond(HttpStatusCode.UnprocessableEntity, {
+    code: 'expired_coupon',
+    message: 'Este código promocional expirou.',
+  })
+}
+
 export function invalidCredentials() {
   return respond(HttpStatusCode.Unauthorized, {
     code: 'invalid_credentials',
