@@ -10,6 +10,10 @@ export const nftCard = tv({
       'absolute top-4 left-0 w-[68px] px-2 py-1.5 lg:hidden',
       'bg-primary text-sm font-medium text-primary-foreground',
     ],
+    favorite: [
+      'circle absolute top-3 right-2.5 size-7 lg:hidden',
+      'border bg-card text-primary',
+    ],
     name: [
       'mt-2 truncate px-2 text-[15px] leading-5',
       'lg:mt-3 lg:px-0 lg:text-base lg:leading-4',

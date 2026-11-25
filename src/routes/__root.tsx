@@ -3,15 +3,20 @@ import { Footer } from '@/components/layout/footer/footer'
 import { Header } from '@/components/layout/header'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { NotFound } from '@/components/not-found'
+import { authSearchSchema } from '@/features/auth/auth-view'
+import { AuthDialog } from '@/features/auth/components/auth-dialog'
+import { useSessionLifecycle } from '@/features/auth/use-session-lifecycle'
 import { useNftUpdates } from '@/features/catalog/use-nft-updates'
 
 export const Route = createRootRoute({
+  validateSearch: authSearchSchema,
   component: RootLayout,
   notFoundComponent: () => <NotFound title="Página não encontrada" />,
 })
 
 function RootLayout() {
   useNftUpdates()
+  useSessionLifecycle()
   const matchRoute = useMatchRoute()
   const hasBuyBar = Boolean(matchRoute({ to: '/nfts/$id' }))
 
@@ -23,6 +28,7 @@ function RootLayout() {
       </main>
       <Footer />
       {!hasBuyBar && <MobileNav />}
+      <AuthDialog />
     </div>
   )
 }

@@ -1,6 +1,16 @@
-export type ApiErrorCode = 'not_found' | 'unavailable'
+import { z } from 'zod'
 
-export interface ApiError {
-  code: ApiErrorCode
-  message: string
-}
+export const apiErrorSchema = z.object({
+  code: z.enum([
+    'not_found',
+    'validation',
+    'conflict',
+    'invalid_credentials',
+    'session_expired',
+    'unavailable',
+  ]),
+  message: z.string(),
+  fields: z.record(z.string(), z.string()).optional(),
+})
+
+export type ApiError = z.infer<typeof apiErrorSchema>

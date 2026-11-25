@@ -4,8 +4,8 @@ import HeartIcon from '@/assets/icons/heart.svg?react'
 import HomeIcon from '@/assets/icons/home.svg?react'
 import ScanIcon from '@/assets/icons/scan.svg?react'
 import TabBar from '@/assets/icons/tab-bar.svg?react'
-import UserIcon from '@/assets/icons/user.svg?react'
 import { OutOfScope } from '@/components/out-of-scope'
+import { AccountTab } from '@/features/auth/components/account-tab'
 import { mobileNav } from './mobile-nav.styles'
 
 export function MobileNav() {
@@ -32,9 +32,7 @@ export function MobileNav() {
           <OutOfScope aria-label="Carrinho" className={mobileNav.item()}>
             <CartIcon />
           </OutOfScope>
-          <OutOfScope aria-label="Perfil" className={mobileNav.item()}>
-            <UserIcon />
-          </OutOfScope>
+          <AccountTab className={mobileNav.item()} />
         </div>
       </div>
     </nav>

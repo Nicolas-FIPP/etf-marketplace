@@ -1,0 +1,14 @@
+[
+  {
+    "id": "user-ana",
+    "username": "ana",
+    "email": "ana@kurio.test",
+    "passwordHash": "$2b$08$ySs0px4XcGbV.qXw8FYAo.sunaQnBx..GqUPnPGtKT3ZL5LVx3iPa"
+  },
+  {
+    "id": "user-bruno",
+    "username": "bruno",
+    "email": "bruno@kurio.test",
+    "passwordHash": "$2b$08$ySs0px4XcGbV.qXw8FYAo.sunaQnBx..GqUPnPGtKT3ZL5LVx3iPa"
+  }
+]

@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import HeartIcon from '@/assets/icons/heart-outline.svg?react'
-import { OutOfScope } from '@/components/out-of-scope'
 import type { Nft } from '@/contracts/nft'
+import { FavoriteButton } from '@/features/favorites/favorite-button'
 
 export function MobileHero({ nft }: { nft: Nft }) {
   return (
@@ -11,12 +11,13 @@ export function MobileHero({ nft }: { nft: Nft }) {
         <Link to="/" aria-label="Voltar" className="circle size-[35px] border bg-card">
           <ChevronLeft className="size-5 text-muted-foreground" />
         </Link>
-        <OutOfScope
+        <FavoriteButton
+          nftId={nft.id}
           aria-label="Favoritar"
           className="circle size-[35px] border bg-card text-primary"
         >
           <HeartIcon className="size-4" />
-        </OutOfScope>
+        </FavoriteButton>
       </div>
       <img
         src={nft.image}

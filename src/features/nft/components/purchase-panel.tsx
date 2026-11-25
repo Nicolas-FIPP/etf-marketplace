@@ -28,7 +28,7 @@ export function PurchasePanel({ nft, edition }: PurchasePanelProps) {
       <EditionPicker nft={nft} edition={edition} />
       <div className="my-3.5 flex items-start justify-between">
         <QuantityStepper edition={edition} />
-        <PurchaseActions soldOut={edition.available === 0} />
+        <PurchaseActions nftId={nft.id} soldOut={edition.available === 0} />
       </div>
       <TokenInfo nft={nft} />
       <ShareLinks />
