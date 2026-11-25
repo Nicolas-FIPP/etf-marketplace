@@ -29,7 +29,6 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
       <FormField
         label="contato@email.com"
         aria-label="E-mail"
-        autoFocus
         type="email"
         autoComplete="email"
         error={errors.email?.message}

@@ -6,6 +6,7 @@ import type { Nft } from '@/contracts/nft'
 import type { NewOrder, Order } from '@/contracts/order'
 import type { Profile } from '@/contracts/profile'
 import type { Connection, Wallet } from '@/contracts/wallet'
+import type { NetworkCondition } from '../network'
 import { createCatalog } from './seed'
 import users from './users.json'
 import wallets from './wallets.json'
@@ -46,6 +47,7 @@ interface Database {
   connections: Record<string, Connection>
   orders: StoredOrder[]
   paymentOutcome: PaymentOutcome
+  network: NetworkCondition
 }
 
 function createDatabase(): Database {
@@ -60,13 +62,14 @@ function createDatabase(): Database {
     connections: {},
     orders: [],
     paymentOutcome: 'confirmed',
+    network: 'normal',
   }
 }
 
 export const db = createStore<Database>()(
   persist(createDatabase, {
     name: 'kurio-mock-db',
-    version: 7,
+    version: 8,
     migrate: createDatabase,
   }),
 )

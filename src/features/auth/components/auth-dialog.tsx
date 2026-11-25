@@ -13,7 +13,13 @@ const forms: Record<AuthView, typeof LoginForm> = {
   signup: SignUpForm,
 }
 
-export function AuthDialog() {
+function focusFirstField(event: Event) {
+  event.preventDefault()
+  const dialog = event.currentTarget as HTMLElement
+  dialog.querySelector('input')?.focus()
+}
+
+export default function AuthDialog() {
   const { view, close } = useAuthDialog()
   if (!view) return null
 
@@ -21,7 +27,7 @@ export function AuthDialog() {
 
   return (
     <Dialog open onOpenChange={close}>
-      <DialogContent className={auth.content()}>
+      <DialogContent className={auth.content()} onOpenAutoFocus={focusFirstField}>
         <AuthHeader view={view} />
         <Form onSuccess={close} />
         <SocialButtons />

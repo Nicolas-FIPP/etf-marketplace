@@ -1,9 +1,18 @@
-import { compare, hash } from 'bcryptjs'
 import type { Credentials, Session, SignUp, User } from '@/contracts/auth'
 import type { PasswordChange } from '@/contracts/profile'
 import { db, type StoredUser } from './store'
 
 const HASH_ROUNDS = 8
+
+async function hash(password: string) {
+  const bcrypt = await import('bcryptjs')
+  return bcrypt.hash(password, HASH_ROUNDS)
+}
+
+async function compare(password: string, passwordHash: string) {
+  const bcrypt = await import('bcryptjs')
+  return bcrypt.compare(password, passwordHash)
+}
 
 function toPublicUser({ passwordHash, ...user }: StoredUser): User {
   return user
@@ -26,7 +35,7 @@ export function findConflicts(
 }
 
 export async function createUser({ password, ...profile }: SignUp) {
-  const passwordHash = await hash(password, HASH_ROUNDS)
+  const passwordHash = await hash(password)
   const user = { id: crypto.randomUUID(), ...profile, passwordHash }
 
   db.setState(({ users }) => ({ users: [...users, user] }))
@@ -52,7 +61,7 @@ export async function changePassword(
 ) {
   const user = db.getState().users.find((candidate) => candidate.id === id)
   const matches = user && (await compare(currentPassword, user.passwordHash))
-  if (matches) updateUser(id, { passwordHash: await hash(newPassword, HASH_ROUNDS) })
+  if (matches) updateUser(id, { passwordHash: await hash(newPassword) })
 
   return matches
 }

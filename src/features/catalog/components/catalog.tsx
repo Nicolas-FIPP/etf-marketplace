@@ -16,9 +16,12 @@ export function Catalog() {
   return (
     <section
       id="catalogo"
-      aria-label="Catálogo"
+      aria-labelledby="catalogo-titulo"
       className="scroll-mt-24 lg:grid lg:grid-cols-[310px_1fr] lg:gap-12"
     >
+      <h2 id="catalogo-titulo" className="sr-only">
+        Catálogo
+      </h2>
       <div className="absolute inset-x-6 top-10 flex gap-2 lg:hidden">
         <SearchForm className="h-[45px] flex-1" />
         <FilterSheet facets={query.data?.facets} />

@@ -35,7 +35,6 @@ export function SignUpForm({ onSuccess }: { onSuccess: () => void }) {
     <form noValidate onSubmit={submit} className={auth.form()}>
       <FormField
         label="Nome de usuário"
-        autoFocus
         autoComplete="username"
         error={errors.username?.message}
         {...register('username')}
