@@ -8,10 +8,12 @@ import { orderHandlers } from './handlers/orders'
 import { profileHandlers } from './handlers/profile'
 import { sessionHandlers } from './handlers/session'
 import { walletHandlers } from './handlers/wallets'
+import { applyScenarioFromUrl, networkHandlers } from './network'
 import { resumePayments } from './payments'
 import { realtimeHandlers } from './realtime/server'
 
 const worker = setupWorker(
+  ...networkHandlers,
   ...nftHandlers,
   ...sessionHandlers,
   ...favoriteHandlers,
@@ -28,5 +30,6 @@ const failOnce = (path: string) => worker.use(failingHandler(path))
 export async function startMocks() {
   await worker.start({ onUnhandledRequest: 'bypass', quiet: true })
   Object.assign(window, { mockServer: { ...mockServer, failOnce, loseResponseOnce } })
+  applyScenarioFromUrl()
   resumePayments()
 }

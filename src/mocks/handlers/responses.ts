@@ -17,6 +17,13 @@ export function noContent() {
   return new HttpResponse(null, { status: HttpStatusCode.NoContent })
 }
 
+export function unavailable() {
+  return respond(HttpStatusCode.ServiceUnavailable, {
+    code: 'unavailable',
+    message: 'Serviço indisponível. Tente novamente.',
+  })
+}
+
 export function notFound(message: string) {
   return respond(HttpStatusCode.NotFound, { code: 'not_found', message })
 }
