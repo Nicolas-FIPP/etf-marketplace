@@ -15,6 +15,8 @@ const buttonVariants = cva(
           'border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
+        'outline-primary': 'border border-primary text-highlight hover:bg-accent',
+        gradient: 'bg-primary bg-linear-to-r from-primary to-primary/70 text-primary-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
@@ -26,6 +28,10 @@ const buttonVariants = cva(
         'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         'icon-sm': 'size-8',
         'icon-lg': 'size-10',
+        cta: 'h-10 w-[140px] text-base font-bold',
+        action: 'h-10 w-[130px] font-bold',
+        pill: 'h-[60px] w-[196px] rounded-full text-base font-bold',
+        step: 'h-[30px] w-[18px] rounded-full p-0 lg:h-12 lg:w-[31px] [&_svg]:size-3! lg:[&_svg]:size-5!',
       },
     },
     defaultVariants: {
