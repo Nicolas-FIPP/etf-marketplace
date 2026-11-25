@@ -2,7 +2,15 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { button, fillLogin } from './helpers'
 
-const pages = ['/', '/nfts/nft-1', '/carrinho', '/pagamento', '/perfil', '/carteiras']
+const pages = [
+  '/',
+  '/nfts/nft-1',
+  '/carrinho',
+  '/pagamento',
+  '/perfil',
+  '/carteiras',
+  '/favoritos',
+]
 
 test('has no serious accessibility violations', async ({ page }) => {
   test.setTimeout(60_000)
@@ -49,6 +57,7 @@ test('buys using only the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL('/carrinho')
 
+  await expect(page.getByText('Resumo da carteira')).toBeVisible()
   await button(page, 'Aumentar quantidade').focus()
   await page.keyboard.press('Space')
   await expect(page.getByRole('status', { name: 'Quantidade' })).toHaveText('2')

@@ -59,7 +59,7 @@ test('handles direct access to existing and unknown NFTs', async ({ page }) => {
 })
 
 test('updates prices in real time and ignores stale events', async ({ page }) => {
-  const card = page.getByRole('link', { name: /Emerald Ape/ })
+  const card = page.getByRole('link', { name: /Emerald Ape #042/ })
   await page.evaluate(() => window.mockServer.changeNft('nft-1', { price: '2.5' }))
   await expect(card).toContainText('2.50 ETH')
 
@@ -86,5 +86,7 @@ test('reconciles missed updates after reconnecting', async ({ page }) => {
     window.mockServer.changeNft('nft-1', { price: '4.2' })
   })
 
-  await expect(page.getByRole('link', { name: /Emerald Ape/ })).toContainText('4.20 ETH')
+  await expect(page.getByRole('link', { name: /Emerald Ape #042/ })).toContainText(
+    '4.20 ETH',
+  )
 })

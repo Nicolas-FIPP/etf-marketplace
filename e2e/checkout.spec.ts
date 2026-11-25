@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { button, fillLogin } from './helpers'
+import { button, connected, fillLogin } from './helpers'
 
 const badge = (page: Page, count: number) =>
   page.getByRole('link', { name: `Carrinho, ${count} itens` }).first()
@@ -76,7 +76,7 @@ test('validates the form', async ({ page }) => {
 })
 
 test('requires a new confirmation when the price changes', async ({ page }) => {
-  await page.waitForFunction(() => window.mockServer.connectedClients() > 0)
+  await connected(page)
   await openReview(page)
   await page.evaluate(() => window.mockServer.changeNft('nft-1', { price: '2' }))
 
@@ -150,4 +150,69 @@ test('asks for login on direct access', async ({ page }) => {
   await page.goto('/pagamento')
   await expect(page).toHaveURL('/pagamento?auth=login')
   await expect(page.getByRole('dialog')).toBeVisible()
+})
+
+test('creates a single order on repeated clicks', async ({ page }) => {
+  await openReview(page)
+  await button(page, 'Assinar e enviar').evaluate((element: HTMLButtonElement) => {
+    element.click()
+    element.click()
+    element.click()
+  })
+
+  await expect(page).toHaveURL(/pedidos/)
+  expect(await countOrders(page)).toBe(1)
+})
+
+test('recovers the same order after a timeout', async ({ page }) => {
+  test.setTimeout(60_000)
+  await openReview(page)
+  await page.evaluate(() => window.mockServer.timeoutOnce('/api/orders'))
+  await button(page, 'Assinar e enviar').click()
+
+  await expect(page).toHaveURL(/pedidos/, { timeout: 20_000 })
+  expect(await countOrders(page)).toBe(1)
+})
+
+test('blocks the purchase when the edition sells out in the review', async ({ page }) => {
+  await connected(page)
+  await openReview(page)
+  await page.evaluate(() =>
+    window.mockServer.changeNft('nft-1', {
+      editions: [{ id: 'fifty', name: '1/50', available: 0 }],
+    }),
+  )
+  await expect(button(page, 'Item indisponível no carrinho')).toBeDisabled()
+})
+
+test('does not expose an order to another user', async ({ page }) => {
+  await page.evaluate(() => window.mockServer.setPaymentOutcome('pending'))
+  await openReview(page)
+  await button(page, 'Assinar e enviar').click()
+  await expect(page).toHaveURL(/pedidos/)
+  const orderUrl = page.url()
+
+  await button(page, 'ana').click()
+  await page.getByRole('menuitem', { name: 'Sair' }).click()
+  await page.goto('/login')
+  await fillLogin(page, 'bruno')
+  await connected(page)
+  await page.evaluate(() => window.mockServer.settlePayments('confirmed'))
+
+  await page.goto(orderUrl)
+  await expect(page.getByText('Você não tem acesso a este pedido')).toBeVisible()
+})
+
+test('selects between wallets with the same address', async ({ page }) => {
+  await page.goto('/carteiras')
+  await page.getByLabel('Igual à carteira principal').check()
+  await button(page, 'Salvar carteira').last().click()
+  await expect(page.getByText('Carteira salva.')).toBeVisible()
+
+  await page.goto('/pagamento')
+  const other = page.getByLabel('Usar outra carteira?')
+  await other.check()
+  await expect(other).toBeChecked()
+  await other.uncheck()
+  await expect(other).not.toBeChecked()
 })
