@@ -72,6 +72,7 @@ Disponível no console como `mockServer`.
 | `disconnectClients()` | Derruba o socket; o cliente reconecta |
 | `failOnce('/api/favorites/:nftId')` | Responde 503 na próxima chamada |
 | `loseResponseOnce('/api/orders')` | Processa o pedido e perde a resposta |
+| `timeoutOnce('/api/orders')` | Processa o pedido e deixa a resposta expirar (10 s) |
 
 ## Reproduzir falhas
 

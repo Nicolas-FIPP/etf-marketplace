@@ -14,6 +14,6 @@ export const mobileNav = tv({
       'pointer-events-auto circle absolute inset-x-0 top-0 mx-auto size-[65px]',
       'bg-linear-to-b from-primary/80 to-primary text-foreground',
     ],
-    item: 'pointer-events-auto circle size-11',
+    item: 'pointer-events-auto circle size-11 data-[status=active]:text-highlight',
   },
 })()

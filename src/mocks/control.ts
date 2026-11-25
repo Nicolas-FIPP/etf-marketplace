@@ -1,3 +1,4 @@
+import type { Failures } from './browser'
 import { updateNft } from './db/nfts'
 import { resetDb } from './db/store'
 import { expireSessions } from './db/users'
@@ -21,7 +22,4 @@ export const mockServer = {
   resetDb,
 }
 
-export type MockServer = typeof mockServer & {
-  failOnce: (path: string) => void
-  loseResponseOnce: (path: string) => void
-}
+export type MockServer = typeof mockServer & Failures

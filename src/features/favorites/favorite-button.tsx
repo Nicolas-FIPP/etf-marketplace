@@ -14,7 +14,10 @@ export function FavoriteButton({ nftId, className, ...props }: FavoriteButtonPro
       type="button"
       aria-pressed={isFavorite}
       onClick={toggle}
-      className={cn('aria-pressed:[&_path]:fill-current', className)}
+      className={cn(
+        'aria-pressed:[&_path]:fill-current aria-pressed:[&_svg]:animate-pop',
+        className,
+      )}
       {...props}
     />
   )

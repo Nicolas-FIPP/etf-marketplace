@@ -21,7 +21,11 @@ export function Gallery({ nft }: { nft: Nft }) {
           </button>
         ))}
       </div>
-      <Artwork name={nft.name} image={nft.gallery[selected]?.src ?? nft.image} />
+      <Artwork
+        nftId={nft.id}
+        name={nft.name}
+        image={nft.gallery[selected]?.src ?? nft.image}
+      />
     </div>
   )
 }

@@ -31,7 +31,7 @@ export function PurchasePanel({ nft, edition }: PurchasePanelProps) {
         <PurchaseActions nftId={nft.id} edition={edition} />
       </div>
       <TokenInfo nft={nft} />
-      <ShareLinks />
+      <ShareLinks name={nft.name} />
     </div>
   )
 }

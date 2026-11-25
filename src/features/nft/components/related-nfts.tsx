@@ -23,7 +23,7 @@ export function RelatedNfts({ id, title }: RelatedNftsProps) {
       <h2 className="border-b border-secondary pb-3 text-section text-highlight">
         {title}
       </h2>
-      <ul className="mt-8 grid grid-cols-5 gap-[26px]">
+      <ul key={page} className="mt-8 grid animate-rise grid-cols-5 gap-[26px]">
         {pages[page]?.map((nft) => (
           <li key={nft.id}>
             <RelatedCard nft={nft} />

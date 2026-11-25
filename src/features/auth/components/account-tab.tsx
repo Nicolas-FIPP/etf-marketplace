@@ -1,9 +1,8 @@
-import { type ComponentProps, lazy, Suspense } from 'react'
+import type { ComponentProps } from 'react'
 import UserIcon from '@/assets/icons/user.svg?react'
 import { useUser } from '../queries'
 import { useAuthDialog } from '../use-auth-dialog'
-
-const UserMenu = lazy(() => import('./user-menu'))
+import { UserMenu } from './user-menu'
 
 export function AccountTab(props: ComponentProps<'button'>) {
   const user = useUser()
@@ -11,13 +10,11 @@ export function AccountTab(props: ComponentProps<'button'>) {
 
   if (user) {
     return (
-      <Suspense>
-        <UserMenu user={user}>
-          <button type="button" aria-label="Minha conta" {...props}>
-            <UserIcon />
-          </button>
-        </UserMenu>
-      </Suspense>
+      <UserMenu user={user}>
+        <button type="button" aria-label="Minha conta" {...props}>
+          <UserIcon />
+        </button>
+      </UserMenu>
     )
   }
 

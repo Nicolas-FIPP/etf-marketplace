@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test'
 import { fillLogin } from './helpers'
 
-const paths = ['/', '/nfts/nft-1', '/carrinho', '/pagamento', '/perfil', '/carteiras']
+const paths = [
+  '/',
+  '/nfts/nft-1',
+  '/carrinho',
+  '/pagamento',
+  '/perfil',
+  '/carteiras',
+  '/favoritos',
+]
 
 for (const width of [390, 768, 1440]) {
   test(`fits the pages in ${width}px`, async ({ page }) => {

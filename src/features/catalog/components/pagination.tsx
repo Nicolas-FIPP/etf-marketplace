@@ -6,8 +6,9 @@ import { tv } from 'tailwind-variants/lite'
 const pageLink = tv({
   base: [
     'grid size-[35px] place-items-center rounded-sm border text-lg',
+    'hover:border-primary hover:text-highlight',
     'aria-[current=page]:border-primary aria-[current=page]:bg-primary',
-    'aria-[current=page]:font-bold aria-[current=page]:text-primary-foreground',
+    'aria-[current=page]:animate-pop aria-[current=page]:font-bold aria-[current=page]:text-primary-foreground',
   ],
 })
 

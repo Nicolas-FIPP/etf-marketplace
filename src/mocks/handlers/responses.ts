@@ -28,6 +28,13 @@ export function notFound(message: string) {
   return respond(HttpStatusCode.NotFound, { code: 'not_found', message })
 }
 
+export function forbidden() {
+  return respond(HttpStatusCode.Forbidden, {
+    code: 'forbidden',
+    message: 'Você não tem permissão para acessar este recurso.',
+  })
+}
+
 export function conflict(fields: Record<string, string>) {
   return respond(HttpStatusCode.Conflict, {
     code: 'conflict',

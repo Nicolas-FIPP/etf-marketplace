@@ -22,24 +22,6 @@ export const benefits = [
   },
 ]
 
-export const columns = {
-  'Meu perfil': [
-    'Meu perfil',
-    'Minha coleção',
-    'Atividade',
-    'Estúdio do criador',
-    'Lista de interesse',
-  ],
-  'Central de ajuda': [
-    'Central de ajuda',
-    'Como comprar NFTs',
-    'Carteira e segurança',
-    'Política do mercado',
-    'Denunciar item',
-  ],
-  Coleções: ['Arte digital', 'Fotografia', 'Música', 'Arte 3D', 'Utilidade'],
-}
-
 export const socialLinks = [
   { name: 'Facebook', Icon: FacebookIcon },
   { name: 'Instagram', Icon: InstagramIcon },

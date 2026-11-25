@@ -69,7 +69,7 @@ function createDatabase(): Database {
 export const db = createStore<Database>()(
   persist(createDatabase, {
     name: 'kurio-mock-db',
-    version: 8,
+    version: 9,
     migrate: createDatabase,
   }),
 )

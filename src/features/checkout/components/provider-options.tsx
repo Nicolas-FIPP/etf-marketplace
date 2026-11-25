@@ -1,3 +1,4 @@
+import { Wallet } from 'lucide-react'
 import { useController } from 'react-hook-form'
 import { providers } from '@/contracts/wallet'
 import { providerLabels } from '@/features/wallets/labels'
@@ -14,7 +15,11 @@ export function ProviderOptions() {
       {providers.map((provider) => (
         <label key={provider} className={checkout.provider()}>
           <span aria-hidden className={checkout.mark()}>
-            {providerLabels[provider][0]}
+            {provider === 'coinbase' ? (
+              <Wallet className="size-5" />
+            ) : (
+              providerLabels[provider][0]
+            )}
           </span>
           <span className="flex-1 text-sm lg:order-last lg:text-[15px]">
             {providerLabels[provider]}

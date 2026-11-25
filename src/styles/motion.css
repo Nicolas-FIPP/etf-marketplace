@@ -1,0 +1,87 @@
+@theme {
+  --animate-pop: pop 0.35s ease-out;
+  --animate-flash: flash 1.2s ease-out;
+  --animate-rise: rise 0.45s ease-out backwards;
+
+  @keyframes pop {
+    40% {
+      scale: 1.35;
+    }
+  }
+
+  @keyframes flash {
+    from {
+      background-color: --alpha(var(--color-primary) / 60%);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  @keyframes lift {
+    from {
+      transform: translateY(32px);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0.3;
+      transform: translateY(16px);
+    }
+  }
+}
+
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: lift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@utility zoom-image {
+  overflow: hidden;
+
+  & img {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  &:hover img {
+    @apply scale-105;
+  }
+}
+
+@layer base {
+  a,
+  button,
+  label,
+  input {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      border-color 0.2s,
+      opacity 0.2s,
+      scale 0.15s;
+  }
+
+  :is(a, button):active:not(:disabled) {
+    scale: 0.96;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

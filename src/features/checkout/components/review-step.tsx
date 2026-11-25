@@ -1,4 +1,3 @@
-import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
 import { FormError } from '@/components/form-error'
 import { Button } from '@/components/ui/button'
@@ -10,7 +9,6 @@ import { networkLabels } from '@/features/catalog/labels'
 import { providerLabels } from '@/features/wallets/labels'
 import { getApiError } from '@/lib/api'
 import { shortAddress } from '@/lib/format'
-import { clearDraft } from '../draft-store'
 import { usePlaceOrder } from '../mutations'
 
 interface ReviewStepProps {
@@ -22,19 +20,10 @@ interface ReviewStepProps {
 export function ReviewStep({ checkout, quote, updating }: ReviewStepProps) {
   const [reviewed, setReviewed] = useState(quote)
   const { mutate, isPending, error } = usePlaceOrder()
-  const navigate = useNavigate()
   const outdated = reviewed.id !== quote.id
 
   function placeOrder() {
-    mutate(
-      { checkout, quote: reviewed },
-      {
-        onSuccess: ({ id }) => {
-          clearDraft()
-          navigate({ to: '/pedidos/$id', params: { id }, replace: true })
-        },
-      },
-    )
+    mutate({ checkout, quote: reviewed })
   }
 
   return (

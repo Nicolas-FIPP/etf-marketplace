@@ -16,7 +16,7 @@ test('filters the catalog in the sheet', async ({ page }) => {
 
 test('buys from the catalog to the receipt', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /Emerald Ape/ }).click()
+  await page.getByRole('link', { name: /Emerald Ape #042/ }).click()
   await page.getByRole('button', { name: 'Comprar NFT', exact: true }).click()
   await expect(page).toHaveURL('/carrinho')
 
@@ -52,4 +52,29 @@ test('signs in from the tab bar and edits the profile', async ({ page }) => {
   await page.getByLabel('Nome de exibição').fill('Ana Mobile')
   await button(page, 'Salvar').click()
   await expect(page.getByText('Perfil atualizado.')).toBeVisible()
+})
+
+test('shows the fields with errors in the payment', async ({ page }) => {
+  await page.goto('/nfts/nft-1')
+  await page.getByRole('button', { name: 'Comprar NFT', exact: true }).click()
+  await button(page, 'Conectar e finalizar').click()
+  await fillLogin(page)
+  await button(page, 'Conectar e finalizar').click()
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.getByLabel('Endereço da carteira').fill('0x123')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await button(page, 'Confirmar compra').click()
+  await expect(page.getByText('Informe um endereço 0x')).toBeVisible()
+})
+
+test('keeps the content reachable on short screens', async ({ page }) => {
+  await page.setViewportSize({ width: 720, height: 450 })
+  await page.goto('/nfts/nft-1')
+  await page.getByRole('button', { name: 'Comprar NFT', exact: true }).click()
+  await expect(page).toHaveURL('/carrinho')
+  await expect(page.getByRole('complementary', { name: 'Resumo' })).not.toHaveCSS(
+    'position',
+    'fixed',
+  )
 })

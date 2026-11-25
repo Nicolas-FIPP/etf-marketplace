@@ -4,7 +4,7 @@ import { button, connected } from './helpers'
 test('shows skeletons while the catalog is slow', async ({ page }) => {
   await page.goto('/?scenario=slow')
   await expect(page.locator('[data-slot=skeleton]').first()).toBeVisible()
-  await expect(page.getByRole('link', { name: /Emerald Ape/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Emerald Ape #042/ })).toBeVisible()
   await expect(page.locator('[data-slot=skeleton]')).toHaveCount(0)
 })
 
@@ -26,7 +26,7 @@ for (const scenario of ['offline', 'unavailable']) {
 
     await page.evaluate(() => window.mockServer.setNetwork('normal'))
     await button(page, 'Tentar novamente').click()
-    await expect(page.getByRole('link', { name: /Emerald Ape/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Emerald Ape #042/ })).toBeVisible()
   })
 }
 
@@ -39,27 +39,33 @@ test('gives up after a timeout and recovers', async ({ page }) => {
 
   await page.evaluate(() => window.mockServer.setNetwork('normal'))
   await button(page, 'Tentar novamente').click()
-  await expect(page.getByRole('link', { name: /Emerald Ape/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Emerald Ape #042/ })).toBeVisible()
 })
 
 test('ignores responses that arrive out of order', async ({ page }) => {
+  const list = page.getByRole('list', { name: 'NFTs' })
+  await page.clock.install()
   await page.goto('/')
-  await expect(page.getByRole('link', { name: /Emerald Ape/ })).toBeVisible()
+  await expect(list).toContainText('Emerald Ape')
   await page.evaluate(() => window.mockServer.setNetwork('variable'))
 
   await button(page, 'Novos lançamentos').first().click()
   await button(page, 'Em alta').first().click()
-  await expect(page).toHaveURL(/tab=trending/)
-  await page.waitForTimeout(2_000)
-  await expect(page.getByRole('link', { name: /Sage Nomad #009/ })).toHaveCount(1)
+  await page.clock.runFor(100)
+  await expect(list).not.toContainText('Sage Nomad')
+
+  await page.clock.runFor(5_000)
+  await expect(list).toContainText('Violet Nomad')
+  await expect(list).not.toContainText('Sage Nomad')
 })
 
 test('keeps the socket alive beyond the heartbeat timeout', async ({ page }) => {
-  test.setTimeout(60_000)
+  await page.clock.install()
   await page.goto('/nfts/nft-1')
   await connected(page)
-  await page.waitForTimeout(48_000)
+  for (let pings = 0; pings < 4; pings++) await page.clock.runFor(20_000)
 
+  expect(await page.evaluate(() => window.mockServer.connectedClients())).toBe(1)
   await page.evaluate(() => window.mockServer.changeNft('nft-1', { price: '5' }))
   await expect(page.getByText('5.00 ETH').first()).toBeVisible()
 })

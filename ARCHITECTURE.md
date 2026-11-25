@@ -65,7 +65,8 @@ Transporte: WebSocket do `socket.io-client`, interceptado por `@mswjs/socket.io-
 
 - A URL guarda filtros, ordenação e página. Cada combinação tem sua chave e o `signal` cancela respostas obsoletas.
 - Eventos só substituem o cache quando a versão é maior, o que descarta duplicatas e eventos antigos.
-- Ao conectar ou reconectar, as consultas ativas são revalidadas via REST.
+- O socket só conecta depois que os listeners estão registrados. Ao conectar ou reconectar, as consultas ativas são revalidadas via REST.
+- Um evento recebido durante uma consulta reinicia essa consulta, para que uma resposta anterior não o sobrescreva.
 - Consultas têm até duas novas tentativas, exceto em erros 4xx.
 - Pedidos são reenviados automaticamente apenas quando a resposta se perde, sempre com a mesma chave.
 
@@ -75,7 +76,9 @@ O banco simulado é um store zustand persistido em `kurio-mock-db`, usado por RE
 
 ## Decisões de UX e desvios do Figma
 
-- Favoritos, perfil e carteiras usam dados do usuário; a aba Favoritos mobile, Criadores, Aprenda, login social e links do rodapé mostram que o recurso não está disponível na demonstração.
+- A "Lista de interesse" do menu da conta, do rodapé e da aba mobile abre os favoritos. Não há frame para essa tela, então ela reutiliza os cartões do catálogo.
+- Ações fora do escopo, como Criadores, Aprenda, login social, newsletter e páginas editoriais, informam que o recurso não está disponível.
+- Os pontos do destaque inicial trocam entre três NFTs; o Figma mostra apenas o primeiro.
 - Filtros mostram contagens reais; imagens são quadradas; textos trocados de contrato e direitos autorais foram corrigidos.
 - A ordenação mobile fica no painel de filtros. Tablet usa o layout mobile.
 - Os modais de acesso escurecem o fundo e têm botão de fechar no mobile.
@@ -87,13 +90,21 @@ O banco simulado é um store zustand persistido em `kurio-mock-db`, usado por RE
 - Alguns ícones foram substituídos por Lucide e `react-icons`.
 - O nome da rede do NFT e a rede da carteira são independentes na simulação.
 
+## Animações
+
+Transições entre páginas usam a View Transitions API pelo TanStack Router, com a imagem do cartão se transformando na imagem do detalhe. As demais usam CSS e `@formkit/auto-animate` nas listas. Navegadores sem suporte mostram a troca direta, e a preferência por movimento reduzido desativa tudo.
+
+O detalhe abre com os dados já carregados no catálogo enquanto a API responde, e rotas e dados são pré-carregados ao passar o ponteiro sobre um link.
+
+Painéis fixos no mobile só são fixados em telas com pelo menos 640 px de altura, para não cobrir o conteúdo com zoom.
+
 ## Performance
 
 Os resultados estão em `lighthouse/SUMMARY.md`. Acessibilidade, boas práticas e SEO atingem as metas nos dois perfis; performance atinge no desktop.
 
 No mobile, a performance fica abaixo de 90 por causa do LCP. O MSW precisa ser baixado e registrado antes da aplicação e pesa cerca de 170 KB comprimidos, dos quais cerca de 40% não são executados. Só então a aplicação é carregada e os dados são solicitados. TBT e CLS estão dentro das metas. Sem os mocks no build, essa etapa deixaria de existir, mas o desafio exige que eles estejam presentes.
 
-Medidas adotadas: bcrypt, diálogo de acesso e menu do usuário carregados sob demanda, divisão de código por rota, imagens WebP com dimensões e carregamento tardio. Pré-carregar os chunks, pré-carregar a imagem principal e agrupar bibliotecas foram testados e não melhoraram a pontuação.
+Medidas adotadas: bcrypt e diálogo de acesso carregados sob demanda, divisão de código por rota, imagens WebP com dimensões e carregamento tardio. Pré-carregar os chunks, pré-carregar a imagem principal e agrupar bibliotecas foram testados e não melhoraram a pontuação.
 
 ## Limitações
 

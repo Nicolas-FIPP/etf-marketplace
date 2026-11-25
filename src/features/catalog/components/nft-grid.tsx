@@ -8,11 +8,7 @@ import { NftCard, NftCardSkeleton } from './nft-card'
 const SKELETONS = 9
 
 const grid = tv({
-  base: [
-    'grid grid-cols-2 gap-x-4 gap-y-6 max-sm:pb-8',
-    'sm:grid-cols-3 lg:gap-x-[34px] lg:gap-y-[72px]',
-    'aria-busy:opacity-60',
-  ],
+  base: ['nft-grid transition-opacity duration-300 max-sm:pb-8', 'aria-busy:opacity-60'],
 })
 
 export function NftGrid({ query }: { query: UseQueryResult<NftPage> }) {
@@ -38,8 +34,12 @@ export function NftGrid({ query }: { query: UseQueryResult<NftPage> }) {
 
   return (
     <ul aria-label="NFTs" aria-busy={query.isPlaceholderData} className={grid()}>
-      {query.data.items.map((nft) => (
-        <li key={nft.id} className="max-sm:even:translate-y-8">
+      {query.data.items.map((nft, index) => (
+        <li
+          key={nft.id}
+          style={{ animationDelay: `${index * 40}ms` }}
+          className="animate-rise max-sm:even:translate-y-8"
+        >
           <NftCard nft={nft} />
         </li>
       ))}

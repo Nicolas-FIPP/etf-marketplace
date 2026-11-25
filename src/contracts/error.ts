@@ -3,6 +3,7 @@ import { z } from 'zod'
 export const apiErrorSchema = z.object({
   code: z.enum([
     'not_found',
+    'forbidden',
     'validation',
     'conflict',
     'invalid_credentials',

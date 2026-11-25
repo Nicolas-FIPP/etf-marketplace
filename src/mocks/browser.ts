@@ -1,6 +1,6 @@
 import { setupWorker } from 'msw/browser'
 import { mockServer } from './control'
-import { failingHandler, lostResponseHandler } from './failures'
+import { failingHandler, lostResponseHandler, timeoutHandler } from './failures'
 import { cartHandlers } from './handlers/cart'
 import { favoriteHandlers } from './handlers/favorites'
 import { nftHandlers } from './handlers/nfts'
@@ -24,12 +24,17 @@ const worker = setupWorker(
   ...realtimeHandlers,
 )
 
-const loseResponseOnce = (path: string) => worker.use(lostResponseHandler(path))
-const failOnce = (path: string) => worker.use(failingHandler(path))
+const failures = {
+  failOnce: (path: string) => worker.use(failingHandler(path)),
+  loseResponseOnce: (path: string) => worker.use(lostResponseHandler(path)),
+  timeoutOnce: (path: string) => worker.use(timeoutHandler(path)),
+}
+
+export type Failures = typeof failures
 
 export async function startMocks() {
   await worker.start({ onUnhandledRequest: 'bypass', quiet: true })
-  Object.assign(window, { mockServer: { ...mockServer, failOnce, loseResponseOnce } })
+  Object.assign(window, { mockServer: { ...mockServer, ...failures } })
   applyScenarioFromUrl()
   resumePayments()
 }

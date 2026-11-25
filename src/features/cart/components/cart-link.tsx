@@ -17,7 +17,11 @@ export function CartLink({ className, children }: CartLinkProps) {
     <Link to="/carrinho" aria-label={`Carrinho, ${count} itens`} className={className}>
       <span className="relative block lg:pr-[7px]">
         {children}
-        {count > 0 && <span className={cart.badge()}>{count}</span>}
+        {count > 0 && (
+          <span key={count} className={cart.badge()}>
+            {count}
+          </span>
+        )}
       </span>
     </Link>
   )

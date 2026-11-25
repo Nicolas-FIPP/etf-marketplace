@@ -23,7 +23,7 @@ export function Promos() {
 
 function PromoCard({ title, text, image, tab }: (typeof promos)[number]) {
   return (
-    <article className="relative flex h-[250px] overflow-hidden rounded-lg bg-card">
+    <article className="reveal zoom-image relative flex h-[250px] overflow-hidden rounded-lg bg-card">
       <img
         src={image}
         alt=""

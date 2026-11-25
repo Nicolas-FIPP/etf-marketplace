@@ -21,6 +21,7 @@ export function useProfileForm(profile: Profile) {
       try {
         if (newPassword) {
           await changePassword.mutateAsync({ currentPassword, newPassword })
+          toast.success('Senha alterada.')
         }
         form.reset({ ...form.getValues(), ...emptyPasswords })
         await saveProfile.mutateAsync(values)
