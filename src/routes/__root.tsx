@@ -1,4 +1,4 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRootRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
 import { Footer } from '@/components/layout/footer'
 import { Header } from '@/components/layout/header'
 import { MobileNav } from '@/components/layout/mobile-nav'
@@ -12,6 +12,8 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   useNftUpdates()
+  const matchRoute = useMatchRoute()
+  const hasBuyBar = Boolean(matchRoute({ to: '/nfts/$id' }))
 
   return (
     <div className="mx-auto max-w-[1248px] px-6 pb-32 lg:pb-6">
@@ -20,7 +22,7 @@ function RootLayout() {
         <Outlet />
       </main>
       <Footer />
-      <MobileNav />
+      {!hasBuyBar && <MobileNav />}
     </div>
   )
 }

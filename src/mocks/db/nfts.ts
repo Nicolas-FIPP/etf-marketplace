@@ -9,6 +9,7 @@ import {
 import { db } from './store'
 
 const PAGE_SIZE = 9
+const RELATED_LIMIT = 15
 const NEW_LISTINGS_LIMIT = Date.UTC(2026, 7, 20)
 
 type Sorter = (a: Nft, b: Nft) => number
@@ -72,6 +73,13 @@ export function listNfts(filters: NftFilters): NftPage {
 
 export function findNft(id: string) {
   return db.getState().nfts.find((nft) => nft.id === id)
+}
+
+export function listRelated({ id, series }: Nft) {
+  return db
+    .getState()
+    .nfts.filter((nft) => nft.series === series && nft.id !== id)
+    .slice(0, RELATED_LIMIT)
 }
 
 export function updateNft(id: string, changes: Partial<Pick<Nft, 'price' | 'editions'>>) {

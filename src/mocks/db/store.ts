@@ -7,10 +7,15 @@ interface Database {
   nfts: Nft[]
 }
 
+function createDatabase(): Database {
+  return { nfts: createCatalog() }
+}
+
 export const db = createStore<Database>()(
-  persist((): Database => ({ nfts: createCatalog() }), {
+  persist(createDatabase, {
     name: 'kurio-mock-db',
-    version: 1,
+    version: 2,
+    migrate: createDatabase,
   }),
 )
 

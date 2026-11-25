@@ -16,6 +16,9 @@ function applyUpdate(queryClient: QueryClient, nft: Nft) {
     nftKeys.detail(nft.id),
     (current) => current && newest(current, nft),
   )
+  queryClient.setQueriesData<Nft[]>({ queryKey: nftKeys.relatedLists() }, (related) =>
+    related?.map((current) => newest(current, nft)),
+  )
   queryClient.setQueriesData<NftPage>(
     { queryKey: nftKeys.lists() },
     (page) =>

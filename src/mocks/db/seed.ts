@@ -1,6 +1,7 @@
 import { collections, type Nft, networks } from '@/contracts/nft'
 
 const CATALOG_SIZE = 36
+const APES_COUNT = 16
 const FIRST_LISTING = Date.UTC(2026, 8, 1)
 const DAY = 86_400_000
 
@@ -34,8 +35,15 @@ function createNft(index: number): Nft {
   return {
     id: `nft-${number}`,
     name: highlight?.name ?? `Kurio Genesis #${number}`,
-    description: 'Arte digital colecionável com procedência verificada.',
-    creator: pick(['Aurora Lab', 'Mono Studio', 'Lia Prado'], index),
+    description:
+      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na rede, com arte desbloqueável e acesso para colecionadores.',
+    creator: 'Nova Sato',
+    series: index < APES_COUNT ? 'Kurio Apes' : 'Kurio Genesis',
+    tokenId: `#0${highlight?.name.slice(-3) ?? number}`,
+    contract: '0x7A42...19E8',
+    attributes: index === 0 ? ['Óculos', 'Esmeralda', 'Raro'] : ['Edição verificada'],
+    rating: 4.8,
+    reviews: 19,
     image: `/nfts/${highlight?.image ?? pick(images, index)}.webp`,
     collection: pick(collections, index),
     network: pick(networks, Math.floor(index / 2)),
@@ -45,8 +53,10 @@ function createNft(index: number): Nft {
     rare: highlight?.name.startsWith('Neon') ?? false,
     listedAt: new Date(FIRST_LISTING - index * DAY).toISOString(),
     editions: [
-      { id: 'standard', name: 'Padrão', available: 10 },
-      { id: 'rare', name: 'Rara', available: index % 5 },
+      { id: 'unique', name: '1/1', available: (index + 1) % 2 },
+      { id: 'ten', name: '1/10', available: 4 },
+      { id: 'fifty', name: '1/50', available: 12 },
+      { id: 'open', name: 'ABERTA', available: 99 },
     ],
     version: 1,
   }
