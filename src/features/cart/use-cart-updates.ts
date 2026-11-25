@@ -2,19 +2,21 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
 import { nftUpdatedSchema } from '@/contracts/events'
+import { useSession } from '@/features/auth/session-store'
 import { socket } from '@/lib/socket'
-import { cartItemsQuery, useCartKey } from './queries'
+import { cartItemsQuery, cartKey } from './queries'
 
 export function useCartUpdates() {
   const queryClient = useQueryClient()
-  const cartKey = useCartKey()
+  const session = useSession()
 
   useEffect(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: cartKey })
+    const key = cartKey(session)
+    const refresh = () => queryClient.invalidateQueries({ queryKey: key })
 
     const handleUpdate = (event: unknown) => {
       const update = nftUpdatedSchema.safeParse(event).data
-      const { queryKey } = cartItemsQuery(cartKey)
+      const { queryKey } = cartItemsQuery(key)
       const current = queryClient
         .getQueryData(queryKey)
         ?.find(({ nft }) => nft.id === update?.resourceId)?.nft
@@ -38,5 +40,5 @@ export function useCartUpdates() {
       socket.off('nft.updated', handleUpdate)
       socket.off('connect', refresh)
     }
-  }, [queryClient, cartKey])
+  }, [queryClient, session])
 }

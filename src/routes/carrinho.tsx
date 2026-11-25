@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { PageHeader } from '@/components/page-header'
 import { Cart } from '@/features/cart/components/cart'
-import { CartHeader } from '@/features/cart/components/cart-header'
 
 export const Route = createFileRoute('/carrinho')({
   component: CartPage,
@@ -9,7 +9,7 @@ export const Route = createFileRoute('/carrinho')({
 function CartPage() {
   return (
     <div className="max-lg:pb-60">
-      <CartHeader />
+      <PageHeader title="Carrinho de NFTs" trail="Carrinho" backTo="/" />
       <Cart />
     </div>
   )

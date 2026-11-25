@@ -1,15 +1,17 @@
-import { queryOptions, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query'
 import { cartSchema, quoteSchema } from '@/contracts/cart'
+import type { Network } from '@/contracts/nft'
 import { privateKeys } from '@/features/auth/queries'
-import { useSessionState } from '@/features/auth/session-store'
+import { type SessionState, useSession } from '@/features/auth/session-store'
 import { api } from '@/lib/api'
 
-export function useCartKey() {
-  const token = useSessionState((state) => state.token)
-  const guestId = useSessionState((state) => state.guestId)
+export function cartKey({ token, guestId }: SessionState) {
   const owner = token ? privateKeys.session(token) : ['guest', guestId]
-
   return [...owner, 'cart']
+}
+
+export function useCartKey() {
+  return cartKey(useSession())
 }
 
 export function cartItemsQuery(cartKey: unknown[]) {
@@ -26,11 +28,12 @@ export function useCartItems() {
   return useQuery(cartItemsQuery(useCartKey()))
 }
 
-export function useQuote() {
+export function useQuote(network: Network = 'ethereum') {
   return useQuery({
-    queryKey: [...useCartKey(), 'quote'],
+    queryKey: [...useCartKey(), 'quote', network],
+    placeholderData: keepPreviousData,
     queryFn: async ({ signal }) => {
-      const { data } = await api.get('/cart/quote', { signal })
+      const { data } = await api.get('/cart/quote', { params: { network }, signal })
       return quoteSchema.parse(data)
     },
   })
