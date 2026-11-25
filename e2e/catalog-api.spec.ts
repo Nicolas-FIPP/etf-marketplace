@@ -46,16 +46,16 @@ test('answers 404 for an unknown NFT', async ({ page }) => {
 })
 
 test('keeps changes after refresh and restores them on reset', async ({ page }) => {
-  await page.evaluate(() => window.mockServer.changeNft('nft-001', { price: '2.5' }))
+  await page.evaluate(() => window.mockServer.changeNft('nft-1', { price: '2.5' }))
   await page.reload()
   await expect(page.getByRole('list', { name: 'NFTs' })).toBeVisible()
-  expect((await get(page, '/nfts/nft-001')).body).toMatchObject({
+  expect((await get(page, '/nfts/nft-1')).body).toMatchObject({
     price: '2.5',
     version: 2,
   })
 
   await page.evaluate(() => window.mockServer.resetDb())
-  expect((await get(page, '/nfts/nft-001')).body).toMatchObject({
+  expect((await get(page, '/nfts/nft-1')).body).toMatchObject({
     price: '1.19',
     version: 1,
   })

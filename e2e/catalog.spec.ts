@@ -31,7 +31,7 @@ test('sorts by price', async ({ page }) => {
 
   await expect(
     page.getByRole('list', { name: 'NFTs' }).getByRole('listitem').first(),
-  ).toContainText('0.39 ETH')
+  ).toContainText('0.02 ETH')
 })
 
 test('searches and shows the empty state', async ({ page }) => {
@@ -51,7 +51,7 @@ test('searches and shows the empty state', async ({ page }) => {
 })
 
 test('handles direct access to existing and unknown NFTs', async ({ page }) => {
-  await page.goto('/nfts/nft-001')
+  await page.goto('/nfts/nft-1')
   await expect(page.getByRole('heading', { name: 'Emerald Ape #042' })).toBeVisible()
 
   await page.goto('/nfts/unknown')
@@ -60,11 +60,11 @@ test('handles direct access to existing and unknown NFTs', async ({ page }) => {
 
 test('updates prices in real time and ignores stale events', async ({ page }) => {
   const card = page.getByRole('link', { name: /Emerald Ape/ })
-  await page.evaluate(() => window.mockServer.changeNft('nft-001', { price: '2.5' }))
+  await page.evaluate(() => window.mockServer.changeNft('nft-1', { price: '2.5' }))
   await expect(card).toContainText('2.5 ETH')
 
   await page.evaluate(async () => {
-    const response = await fetch('/api/nfts/nft-001')
+    const response = await fetch('/api/nfts/nft-1')
     const nft = await response.json()
     window.mockServer.broadcast('nft.updated', {
       id: 'stale',
@@ -72,7 +72,7 @@ test('updates prices in real time and ignores stale events', async ({ page }) =>
       version: 1,
       data: { ...nft, price: '9.99', version: 1 },
     })
-    window.mockServer.changeNft('nft-002', { price: '3.5' })
+    window.mockServer.changeNft('nft-2', { price: '3.5' })
   })
   await expect(page.getByRole('link', { name: /Sage Nomad/ }).last()).toContainText(
     '3.5 ETH',
@@ -83,7 +83,7 @@ test('updates prices in real time and ignores stale events', async ({ page }) =>
 test('reconciles missed updates after reconnecting', async ({ page }) => {
   await page.evaluate(() => {
     window.mockServer.disconnectClients()
-    window.mockServer.changeNft('nft-001', { price: '4.2' })
+    window.mockServer.changeNft('nft-1', { price: '4.2' })
   })
 
   await expect(page.getByRole('link', { name: /Emerald Ape/ })).toContainText('4.2 ETH')

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 import { ErrorMessage } from '@/components/error-message'
 import { NotFound } from '@/components/not-found'
 import { nftDetailQuery } from '@/features/catalog/queries'
@@ -16,7 +16,7 @@ function NftPage() {
   const { data: nft, error, refetch } = useQuery(nftDetailQuery(id))
 
   if (nft) return <NftDetails key={id} nft={nft} />
-  if (isAxiosError(error) && error.response?.status === 404) {
+  if (isAxiosError(error) && error.response?.status === HttpStatusCode.NotFound) {
     return <NotFound title="NFT não encontrado" />
   }
   if (error) return <ErrorMessage onRetry={refetch} />

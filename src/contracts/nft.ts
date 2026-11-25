@@ -36,6 +36,8 @@ export const nftSchema = z.object({
   rating: z.number().min(0).max(5),
   reviews: z.int().nonnegative(),
   image: z.string(),
+  gallery: z.array(z.object({ id: z.string(), src: z.string() })),
+  defaultEdition: z.string(),
   collection: z.enum(collections),
   network: z.enum(networks),
   price: ethSchema,
@@ -68,6 +70,7 @@ export const nftPageSchema = z.object({
   facets: z.object({
     collections: z.record(z.enum(collections), z.int()),
     networks: z.record(z.enum(networks), z.int()),
+    price: z.object({ min: ethSchema, max: ethSchema }),
   }),
 })
 

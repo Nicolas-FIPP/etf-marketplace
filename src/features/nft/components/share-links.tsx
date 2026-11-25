@@ -5,7 +5,7 @@ import { OutOfScope } from '@/components/out-of-scope'
 
 export function ShareLinks() {
   return (
-    <div className="flex items-center gap-2 text-[15px] leading-4 font-bold">
+    <div className="mt-3 flex items-center gap-2 text-label">
       Compartilhar este NFT:
       <OutOfScope aria-label="Compartilhar no LinkedIn">
         <LinkedinIcon />

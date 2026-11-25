@@ -18,7 +18,8 @@ export function FilterSheet({ facets }: { facets?: NftPage['facets'] }) {
       <SheetTrigger asChild>
         <Button
           aria-label="Filtros"
-          className="size-[45px] rounded-xl bg-linear-to-br from-primary/70 to-primary"
+          variant="gradient"
+          className="size-[45px] rounded-xl"
         >
           <FilterIcon />
         </Button>

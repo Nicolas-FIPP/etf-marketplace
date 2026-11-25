@@ -1,3 +1,4 @@
+import { HttpStatusCode } from 'axios'
 import { HttpResponse, http } from 'msw'
 import type { ApiError } from '@/contracts/error'
 import { nftFiltersSchema } from '@/contracts/nft'
@@ -15,7 +16,7 @@ function readFilters(url: string) {
 
 function notFound() {
   const error: ApiError = { code: 'not_found', message: 'NFT não encontrado.' }
-  return HttpResponse.json(error, { status: 404 })
+  return HttpResponse.json(error, { status: HttpStatusCode.NotFound })
 }
 
 export const nftHandlers = [

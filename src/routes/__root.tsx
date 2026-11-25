@@ -1,5 +1,5 @@
 import { createRootRoute, Outlet, useMatchRoute } from '@tanstack/react-router'
-import { Footer } from '@/components/layout/footer'
+import { Footer } from '@/components/layout/footer/footer'
 import { Header } from '@/components/layout/header'
 import { MobileNav } from '@/components/layout/mobile-nav'
 import { NotFound } from '@/components/not-found'

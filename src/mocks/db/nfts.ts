@@ -1,20 +1,15 @@
 import Big from 'big.js'
-import {
-  collections,
-  type Nft,
-  type NftFilters,
-  type NftPage,
-  networks,
-} from '@/contracts/nft'
+import { isAfter, subDays } from 'date-fns'
+import { chunk, countBy } from 'es-toolkit'
+import type { Nft, NftFilters, NftPage } from '@/contracts/nft'
+import { latestListing } from './seed'
 import { db } from './store'
 
 const PAGE_SIZE = 9
 const RELATED_LIMIT = 15
-const NEW_LISTINGS_LIMIT = Date.UTC(2026, 7, 20)
+const NEW_LISTING_DAYS = 12
 
-type Sorter = (a: Nft, b: Nft) => number
-
-const sorters: Record<NftFilters['sort'], Sorter> = {
+const sorters: Record<NftFilters['sort'], (a: Nft, b: Nft) => number> = {
   recent: (a, b) => b.listedAt.localeCompare(a.listedAt),
   'price-asc': (a, b) => Big(a.price).cmp(b.price),
   'price-desc': (a, b) => Big(b.price).cmp(a.price),
@@ -22,7 +17,7 @@ const sorters: Record<NftFilters['sort'], Sorter> = {
 
 const tabFilters: Record<NftFilters['tab'], (nft: Nft) => boolean> = {
   all: () => true,
-  new: (nft) => Date.parse(nft.listedAt) >= NEW_LISTINGS_LIMIT,
+  new: (nft) => isAfter(nft.listedAt, subDays(latestListing, NEW_LISTING_DAYS)),
   trending: (nft) => nft.trending,
 }
 
@@ -39,35 +34,29 @@ function matches(nft: Nft, filters: NftFilters) {
   )
 }
 
-function countBy<Key extends 'collection' | 'network'>(
-  nfts: Nft[],
-  key: Key,
-  values: readonly Nft[Key][],
-) {
-  const entries = values.map((value) => [
-    value,
-    nfts.filter((nft) => nft[key] === value).length,
-  ])
-  return Object.fromEntries(entries) as Record<Nft[Key], number>
+function getFacets(nfts: Nft[]) {
+  const prices = nfts.map(({ price }) => price).sort((a, b) => Big(a).cmp(b))
+
+  return {
+    collections: countBy(nfts, ({ collection }) => collection),
+    networks: countBy(nfts, ({ network }) => network),
+    price: { min: prices[0] ?? '0', max: prices.at(-1) ?? '0' },
+  }
 }
 
 export function listNfts(filters: NftFilters): NftPage {
   const { nfts } = db.getState()
   const found = nfts.filter((nft) => matches(nft, filters)).sort(sorters[filters.sort])
-
-  const totalPages = Math.max(1, Math.ceil(found.length / PAGE_SIZE))
+  const pages = chunk(found, PAGE_SIZE)
+  const totalPages = Math.max(1, pages.length)
   const page = Math.min(filters.page, totalPages)
-  const start = (page - 1) * PAGE_SIZE
 
   return {
-    items: found.slice(start, start + PAGE_SIZE),
+    items: pages[page - 1] ?? [],
     page,
     totalPages,
     total: found.length,
-    facets: {
-      collections: countBy(nfts, 'collection', collections),
-      networks: countBy(nfts, 'network', networks),
-    },
+    facets: getFacets(nfts),
   }
 }
 

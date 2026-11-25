@@ -6,10 +6,42 @@
 
 @theme {
   --font-sans: "Roboto Mono", monospace;
+  --text-display: 43px;
+  --text-display--line-height: 70px;
+  --text-display--font-weight: 700;
+  --text-heading: 28px;
+  --text-heading--line-height: 37px;
+  --text-heading--font-weight: 700;
+  --text-title: 24px;
+  --text-title--line-height: 32px;
+  --text-title--font-weight: 700;
+  --text-subtitle: 18px;
+  --text-subtitle--line-height: 24px;
+  --text-subtitle--font-weight: 700;
+  --text-section: 17px;
+  --text-section--line-height: 16px;
+  --text-section--font-weight: 700;
+  --text-label: 15px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 700;
+  --text-body: 14px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-note: 13px;
+  --text-note--line-height: 22px;
+  --text-note--font-weight: 400;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+  --text-price: 22px;
+  --text-price--line-height: 20px;
+  --text-price--font-weight: 700;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-art: 20px;
+  --radius-sheet: 32px;
+  --shadow-sheet: 0 -8px 24px #0a060473;
   --color-background: #140d0a;
   --color-foreground: #f5f1eb;
   --color-card: #241612;
@@ -39,6 +71,23 @@
     to {
       background-position: -200% 0;
     }
+  }
+}
+
+@utility circle {
+  @apply grid place-items-center rounded-full;
+}
+
+@utility grid-footer {
+  @apply grid px-8;
+  grid-template-columns: 303fr 303fr 303fr 228fr;
+}
+
+@utility underline-tab {
+  @apply border-transparent;
+
+  &:is([data-current="true"], [aria-pressed="true"], [data-state="active"]) {
+    @apply border-primary font-bold text-highlight;
   }
 }
 
