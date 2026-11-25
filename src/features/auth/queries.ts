@@ -24,3 +24,8 @@ export function useUser() {
   const token = useSessionState((state) => state.token)
   return useQuery(sessionQuery(token)).data
 }
+
+export function usePrivateKey() {
+  const token = useSessionState((state) => state.token)
+  return privateKeys.session(token)
+}
