@@ -28,5 +28,21 @@
       "ensSuffix": ".eth",
       "ensName": "reserva.kurio"
     }
+  ],
+  "user-bruno": [
+    {
+      "id": "primary",
+      "nickname": "Principal",
+      "displayName": "Bruno Reis",
+      "network": "ethereum",
+      "profileName": "bruno.reis",
+      "address": "0x3C91a7D2b5E8f0146C9d3A7b2E5f8D0136a4B9c7",
+      "secondaryAddress": "",
+      "provider": "walletconnect",
+      "referralCode": "KURIO-BRUNO",
+      "email": "bruno@kurio.test",
+      "ensSuffix": ".eth",
+      "ensName": "bruno.kurio"
+    }
   ]
 }

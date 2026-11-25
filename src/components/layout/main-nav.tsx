@@ -1,13 +1,9 @@
-import { Link, useMatchRoute } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { OutOfScope } from '@/components/out-of-scope'
+import { useIsMarket } from './use-is-market'
 
 export function MainNav() {
-  const matchRoute = useMatchRoute()
-  const isMarket = Boolean(
-    matchRoute({ to: '/nfts/$id' }) ||
-      matchRoute({ to: '/carrinho' }) ||
-      matchRoute({ to: '/pagamento' }),
-  )
+  const isMarket = useIsMarket()
 
   return (
     <nav

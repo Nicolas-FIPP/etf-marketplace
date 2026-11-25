@@ -4,6 +4,7 @@ import type { User } from '@/contracts/auth'
 import type { NewCartItem } from '@/contracts/cart'
 import type { Nft } from '@/contracts/nft'
 import type { NewOrder, Order } from '@/contracts/order'
+import type { Profile } from '@/contracts/profile'
 import type { Connection, Wallet } from '@/contracts/wallet'
 import { createCatalog } from './seed'
 import users from './users.json'
@@ -12,6 +13,8 @@ import wallets from './wallets.json'
 export interface StoredUser extends User {
   passwordHash: string
 }
+
+export type StoredProfile = Omit<Profile, 'username' | 'email'>
 
 interface StoredSession {
   token: string
@@ -38,6 +41,7 @@ interface Database {
   sessions: StoredSession[]
   favorites: Record<string, string[]>
   carts: Record<string, StoredCart>
+  profiles: Record<string, StoredProfile>
   wallets: Record<string, Wallet[]>
   connections: Record<string, Connection>
   orders: StoredOrder[]
@@ -51,6 +55,7 @@ function createDatabase(): Database {
     sessions: [],
     favorites: {},
     carts: {},
+    profiles: {},
     wallets: wallets as Database['wallets'],
     connections: {},
     orders: [],
@@ -61,7 +66,7 @@ function createDatabase(): Database {
 export const db = createStore<Database>()(
   persist(createDatabase, {
     name: 'kurio-mock-db',
-    version: 6,
+    version: 7,
     migrate: createDatabase,
   }),
 )

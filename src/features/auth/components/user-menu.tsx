@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import {
   DropdownMenu,
@@ -22,6 +23,12 @@ export function UserMenu({ user, children }: UserMenuProps) {
       <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+        <DropdownMenuItem asChild>
+          <Link to="/perfil">Meu perfil</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/carteiras">Carteiras</Link>
+        </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => logout.mutate()}>Sair</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -1,13 +1,34 @@
 import { HttpResponse, http } from 'msw'
-import { connectionRequestSchema } from '@/contracts/wallet'
-import { findConnection, listWallets, saveConnection } from '../db/wallets'
+import { connectionRequestSchema, walletSchema } from '@/contracts/wallet'
+import {
+  findConnection,
+  isAddressTaken,
+  listWallets,
+  saveConnection,
+  saveWallet,
+} from '../db/wallets'
 import { authenticated } from './auth'
-import { invalid, noContent, walletRejected } from './responses'
+import { conflict, fieldErrors, invalid, noContent, walletRejected } from './responses'
 
 export const walletHandlers = [
   http.get(
     '/api/wallets',
     authenticated(({ user }) => HttpResponse.json(listWallets(user.id))),
+  ),
+
+  http.put(
+    '/api/wallets/:id',
+    authenticated(async ({ user, request, params }) => {
+      const body = Object(await request.json())
+      const wallet = walletSchema.safeParse({ ...body, id: params.id })
+      if (!wallet.success) return invalid(fieldErrors(wallet.error))
+      if (isAddressTaken(user.id, wallet.data.address)) {
+        return conflict({ address: 'Este endereço pertence a outra conta.' })
+      }
+
+      saveWallet(user.id, wallet.data)
+      return noContent()
+    }),
   ),
 
   http.get(

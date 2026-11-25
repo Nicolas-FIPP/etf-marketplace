@@ -1,9 +1,10 @@
 import { z } from 'zod'
+import { usernameSchema } from './auth'
 import { ethSchema, networks } from './nft'
 import { addressSchema, collectorSchema, providers } from './wallet'
 
 export const checkoutSchema = collectorSchema.extend({
-  username: z.string().trim().min(3, 'Use pelo menos 3 caracteres.'),
+  username: usernameSchema,
   note: z.string().trim().max(500, 'Use até 500 caracteres.'),
 })
 

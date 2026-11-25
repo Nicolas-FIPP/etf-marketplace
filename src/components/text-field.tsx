@@ -14,6 +14,7 @@ export function TextField({
   label,
   hideLabel,
   required,
+  children,
   ...props
 }: TextFieldProps) {
   const { field, fieldState } = useController({ name })
@@ -26,12 +27,15 @@ export function TextField({
       error={fieldState.error?.message}
     >
       {(accessibility) => (
-        <Input
-          className="h-10 rounded-sm text-sm placeholder:text-subtle"
-          {...accessibility}
-          {...props}
-          {...field}
-        />
+        <div className="relative">
+          <Input
+            className="h-10 rounded-sm text-sm placeholder:text-subtle"
+            {...accessibility}
+            {...props}
+            {...field}
+          />
+          {children}
+        </div>
       )}
     </Field>
   )

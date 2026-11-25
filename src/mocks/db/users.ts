@@ -1,5 +1,6 @@
 import { compare, hash } from 'bcryptjs'
 import type { Credentials, Session, SignUp, User } from '@/contracts/auth'
+import type { PasswordChange } from '@/contracts/profile'
 import { db, type StoredUser } from './store'
 
 const HASH_ROUNDS = 8
@@ -8,8 +9,11 @@ function toPublicUser({ passwordHash, ...user }: StoredUser): User {
   return user
 }
 
-export function findConflicts({ username, email }: SignUp) {
-  const { users } = db.getState()
+export function findConflicts(
+  { username, email }: Pick<SignUp, 'username' | 'email'>,
+  currentId?: string,
+) {
+  const users = db.getState().users.filter(({ id }) => id !== currentId)
   const fields: Record<string, string> = {}
 
   if (users.some((user) => user.username === username)) {
@@ -34,6 +38,23 @@ export async function authenticate({ email, password }: Credentials) {
   const matches = user && (await compare(password, user.passwordHash))
 
   return matches ? toPublicUser(user) : undefined
+}
+
+export function updateUser(id: string, changes: Partial<StoredUser>) {
+  db.setState(({ users }) => ({
+    users: users.map((user) => (user.id === id ? { ...user, ...changes } : user)),
+  }))
+}
+
+export async function changePassword(
+  id: string,
+  { currentPassword, newPassword }: PasswordChange,
+) {
+  const user = db.getState().users.find((candidate) => candidate.id === id)
+  const matches = user && (await compare(currentPassword, user.passwordHash))
+  if (matches) updateUser(id, { passwordHash: await hash(newPassword, HASH_ROUNDS) })
+
+  return matches
 }
 
 export function openSession(user: User): Session {

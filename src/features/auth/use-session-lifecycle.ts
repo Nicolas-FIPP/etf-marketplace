@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { toast } from 'sonner'
+import { clearDraft } from '@/features/checkout/draft-store'
 import { restartSocket } from '@/lib/socket'
 import { privateKeys } from './queries'
 import { sessionStore } from './session-store'
@@ -18,7 +19,7 @@ export function useSessionLifecycle() {
 
         queryClient.cancelQueries({ queryKey: privateKeys.all })
         queryClient.removeQueries({ queryKey: privateKeys.all })
-        if (!expired) return
+        if (!expired) return clearDraft()
 
         toast.warning('Sua sessão expirou. Entre novamente para continuar.')
         open('login')

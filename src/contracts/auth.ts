@@ -16,10 +16,13 @@ export const credentialsSchema = z.object({
   password: z.string().min(1, 'Informe sua senha.'),
 })
 
+export const usernameSchema = z.string().trim().min(3, 'Use pelo menos 3 caracteres.')
+export const newPasswordSchema = z.string().min(8, 'Use pelo menos 8 caracteres.')
+
 export const signUpSchema = z.object({
-  username: z.string().trim().min(3, 'Use pelo menos 3 caracteres.'),
+  username: usernameSchema,
   email: z.email('Informe um e-mail válido.'),
-  password: z.string().min(8, 'Use pelo menos 8 caracteres.'),
+  password: newPasswordSchema,
 })
 
 export type User = z.infer<typeof userSchema>
