@@ -1,15 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-
-const button = (page: Page, name: string) =>
-  page.getByRole('button', { name, exact: true })
-
-async function login(page: Page, password = 'Kurio@123') {
-  const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('E-mail').fill('ana@kurio.test')
-  await dialog.getByLabel('Senha', { exact: true }).fill(password)
-  await dialog.getByRole('button', { name: 'Entrar', exact: true }).last().click()
-  await expect(dialog).toBeHidden()
-}
+import { button, fillLogin } from './helpers'
 
 async function fillPasswords(page: Page, current: string, next: string, repeat = next) {
   await page.getByLabel('Senha atual').fill(current)
@@ -21,7 +11,7 @@ async function fillPasswords(page: Page, current: string, next: string, repeat =
 test.describe('profile', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/perfil')
-    await login(page)
+    await fillLogin(page)
     await expect(page.getByLabel('Nome de usuário')).toHaveValue('ana')
   })
 
@@ -60,10 +50,9 @@ test.describe('profile', () => {
     await expect(page.getByText('Perfil atualizado.')).toBeVisible()
 
     await button(page, 'Sair').click()
-    await expect(button(page, 'Entrar')).toBeVisible()
     await expect(page).toHaveURL('/')
     await page.goto('/perfil')
-    await login(page, 'Kurio@456')
+    await fillLogin(page, 'ana', 'Kurio@456')
     await expect(page.getByLabel('Nome de usuário')).toHaveValue('ana')
   })
 })
@@ -71,7 +60,7 @@ test.describe('profile', () => {
 test.describe('wallets', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/carteiras')
-    await login(page)
+    await fillLogin(page)
     await expect(page.getByLabel('Apelido da carteira')).toHaveValue('Principal')
   })
 

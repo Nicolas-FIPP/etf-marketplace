@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { fillLogin } from './helpers'
 
 const increase = (page: Page) => page.getByRole('button', { name: 'Aumentar quantidade' })
 const quantity = (page: Page) => page.getByRole('status', { name: 'Quantidade' })
@@ -8,14 +9,6 @@ const coupon = (page: Page) => page.getByLabel('Digite o código promocional...'
 async function applyCoupon(page: Page, code: string) {
   await coupon(page).fill(code)
   await page.getByRole('button', { name: 'Aplicar' }).click()
-}
-
-async function login(page: Page, email: string) {
-  const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('E-mail').fill(email)
-  await dialog.getByLabel('Senha', { exact: true }).fill('Kurio@123')
-  await dialog.getByRole('button', { name: 'Entrar', exact: true }).last().click()
-  await expect(dialog).toBeHidden()
 }
 
 test.beforeEach(async ({ page }) => {
@@ -78,7 +71,7 @@ test('merges the visitor cart after login and isolates it on logout', async ({
   page,
 }) => {
   await page.getByRole('button', { name: 'Conectar e finalizar' }).click()
-  await login(page, 'ana@kurio.test')
+  await fillLogin(page, 'ana')
   await expect(page).toHaveURL('/carrinho')
   await expect(quantity(page)).toHaveText('1')
 
@@ -87,7 +80,7 @@ test('merges the visitor cart after login and isolates it on logout', async ({
   await expect(page.getByText('Seu carrinho está vazio')).toBeVisible()
 
   await page.getByRole('button', { name: 'Entrar', exact: true }).first().click()
-  await login(page, 'ana@kurio.test')
+  await fillLogin(page, 'ana')
   await expect(quantity(page)).toHaveText('1')
 })
 

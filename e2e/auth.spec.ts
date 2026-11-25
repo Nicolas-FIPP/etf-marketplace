@@ -1,12 +1,9 @@
 import { expect, type Page, test } from '@playwright/test'
+import { fillLogin } from './helpers'
 
-async function login(page: Page, email: string) {
+async function login(page: Page, user: string) {
   await page.getByRole('button', { name: 'Entrar', exact: true }).first().click()
-  const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('E-mail').fill(email)
-  await dialog.getByLabel('Senha', { exact: true }).fill('Kurio@123')
-  await dialog.getByRole('button', { name: 'Entrar', exact: true }).last().click()
-  await expect(dialog).toBeHidden()
+  await fillLogin(page, user)
 }
 
 async function logout(page: Page, username: string) {
@@ -55,7 +52,7 @@ test('signs up and reports conflicts', async ({ page }) => {
 })
 
 test('returns to the same page and keeps the session after refresh', async ({ page }) => {
-  await login(page, 'ana@kurio.test')
+  await login(page, 'ana')
   await expect(page).toHaveURL(/nfts\/nft-1$/)
 
   await page.reload()
@@ -68,22 +65,22 @@ test('asks visitors to log in before favoriting', async ({ page }) => {
 })
 
 test('isolates favorites between users', async ({ page }) => {
-  await login(page, 'ana@kurio.test')
+  await login(page, 'ana')
   await favorite(page).click()
   await expect(favorite(page)).toHaveAttribute('aria-pressed', 'true')
   await logout(page, 'ana')
   await expect(favorite(page)).toHaveAttribute('aria-pressed', 'false')
 
-  await login(page, 'bruno@kurio.test')
+  await login(page, 'bruno')
   await expect(favorite(page)).toHaveAttribute('aria-pressed', 'false')
   await logout(page, 'bruno')
 
-  await login(page, 'ana@kurio.test')
+  await login(page, 'ana')
   await expect(favorite(page)).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('rolls back a favorite when the request fails', async ({ page }) => {
-  await login(page, 'ana@kurio.test')
+  await login(page, 'ana')
   await page.evaluate(() => window.mockServer.failOnce('/api/favorites/:nftId'))
   await favorite(page).click()
 
@@ -92,7 +89,7 @@ test('rolls back a favorite when the request fails', async ({ page }) => {
 })
 
 test('recovers from an expired session in place', async ({ page }) => {
-  await login(page, 'ana@kurio.test')
+  await login(page, 'ana')
   await page.evaluate(() => window.mockServer.expireSessions())
   await favorite(page).click()
 

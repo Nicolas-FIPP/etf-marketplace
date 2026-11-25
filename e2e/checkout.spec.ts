@@ -1,17 +1,8 @@
 import { expect, type Page, test } from '@playwright/test'
+import { button, fillLogin } from './helpers'
 
-const button = (page: Page, name: string) =>
-  page.getByRole('button', { name, exact: true })
 const badge = (page: Page, count: number) =>
   page.getByRole('link', { name: `Carrinho, ${count} itens` }).first()
-
-async function login(page: Page) {
-  const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('E-mail').fill('ana@kurio.test')
-  await dialog.getByLabel('Senha', { exact: true }).fill('Kurio@123')
-  await dialog.getByRole('button', { name: 'Entrar', exact: true }).last().click()
-  await expect(dialog).toBeHidden()
-}
 
 async function openReview(page: Page) {
   await button(page, 'Confirmar compra').click()
@@ -33,7 +24,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/nfts/nft-1')
   await button(page, 'COMPRAR').click()
   await button(page, 'Conectar e finalizar').click()
-  await login(page)
+  await fillLogin(page)
   await button(page, 'Conectar e finalizar').click()
   await expect(page).toHaveURL('/pagamento')
   await expect(button(page, 'Confirmar compra')).toBeEnabled()
@@ -149,7 +140,7 @@ test('keeps the typed data when the session expires', async ({ page }) => {
   await button(page, 'Aprovar conexão').click()
 
   await expect(page.getByText('Sua sessão expirou')).toBeVisible()
-  await login(page)
+  await fillLogin(page)
   await expect(page).toHaveURL('/pagamento')
   await expect(page.getByLabel('Nome do perfil')).toHaveValue('perfil editado')
 })
