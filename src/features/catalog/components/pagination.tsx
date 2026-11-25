@@ -15,7 +15,7 @@ export function Pagination({ page, totalPages }: PaginationProps) {
   return (
     <nav
       aria-label="Paginação"
-      className="flex justify-center gap-2 pt-10 lg:justify-end"
+      className="flex justify-center gap-2 lg:pt-11 lg:justify-end"
     >
       {pages.map((number) => (
         <PageLink key={number} page={number} current={number === page}>

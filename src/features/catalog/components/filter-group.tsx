@@ -4,6 +4,7 @@ interface FilterGroupProps<Value extends string> {
   title: string
   labels: Record<Value, string>
   counts?: Record<Value, number>
+  countsClassName?: string
   selected?: Value[]
   onChange: (selected: Value[]) => void
 }
@@ -12,6 +13,7 @@ export function FilterGroup<Value extends string>({
   title,
   labels,
   counts,
+  countsClassName,
   selected = [],
   onChange,
 }: FilterGroupProps<Value>) {
@@ -25,7 +27,7 @@ export function FilterGroup<Value extends string>({
   return (
     <fieldset>
       <legend className="text-lg font-bold">{title}</legend>
-      <div className="mt-2 pl-3">
+      <div className="pt-1.5 pl-3">
         {(Object.entries(labels) as [Value, string][]).map(([value, label]) => {
           const isSelected = selected.includes(value)
 
@@ -34,7 +36,7 @@ export function FilterGroup<Value extends string>({
               key={value}
               className={cn(
                 'flex h-10 cursor-pointer items-center justify-between text-[15px] text-muted-foreground has-focus-visible:outline-2',
-                isSelected && 'font-bold text-highlight underline underline-offset-4',
+                isSelected && 'text-highlight underline underline-offset-4',
               )}
             >
               <input
@@ -44,7 +46,9 @@ export function FilterGroup<Value extends string>({
                 onChange={() => toggle(value)}
               />
               {label}
-              <span aria-hidden>({counts?.[value] ?? '–'})</span>
+              <span aria-hidden className={countsClassName}>
+                ({counts?.[value] ?? '–'})
+              </span>
             </label>
           )
         })}

@@ -35,6 +35,7 @@ export const nftSchema = z.object({
   price: ethSchema,
   previousPrice: ethSchema.nullable(),
   trending: z.boolean(),
+  rare: z.boolean(),
   listedAt: z.iso.datetime(),
   editions: z.array(editionSchema),
   version: z.int().positive(),

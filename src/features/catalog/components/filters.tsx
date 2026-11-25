@@ -8,11 +8,12 @@ export function Filters({ facets }: { facets?: NftPage['facets'] }) {
   const { filters, updateFilters } = useCatalogFilters()
 
   return (
-    <div className="space-y-8 bg-card p-5">
+    <div className="space-y-[34px] bg-card p-5 pt-3.5">
       <FilterGroup
         title="Coleções"
         labels={collectionLabels}
         counts={facets?.collections}
+        countsClassName="pr-3 font-bold"
         selected={filters.collections}
         onChange={(collections) => updateFilters({ collections })}
       />

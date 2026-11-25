@@ -35,15 +35,18 @@ test('sorts by price', async ({ page }) => {
 })
 
 test('searches and shows the empty state', async ({ page }) => {
-  const search = page.getByRole('banner').getByLabel('Buscar NFTs')
-  await search.fill('emerald')
-  await search.press('Enter')
+  const search = async (term: string) => {
+    await page.getByRole('button', { name: 'Buscar' }).click()
+    await page.getByRole('dialog').getByLabel('Buscar NFTs').fill(term)
+    await page.keyboard.press('Enter')
+  }
+
+  await search('emerald')
   await expect(
     page.getByRole('list', { name: 'NFTs' }).getByRole('listitem'),
   ).toHaveCount(1)
 
-  await search.fill('inexistente')
-  await search.press('Enter')
+  await search('inexistente')
   await expect(page.getByText('Nenhum NFT encontrado')).toBeVisible()
 })
 

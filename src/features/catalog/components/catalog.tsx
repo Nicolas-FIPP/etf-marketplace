@@ -27,7 +27,7 @@ export function Catalog() {
         <Filters facets={query.data?.facets} />
         <FeaturedBanner />
       </aside>
-      <div className="space-y-6 lg:space-y-8">
+      <div className="space-y-4 lg:space-y-8">
         <Toolbar />
         <NftGrid query={query} />
         {query.data && (

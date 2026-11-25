@@ -15,7 +15,7 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   return (
-    <div className="space-y-6 lg:space-y-24">
+    <div className="space-y-4 lg:space-y-24">
       <Hero />
       <Catalog />
       <Promos />

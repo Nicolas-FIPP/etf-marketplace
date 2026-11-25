@@ -30,12 +30,14 @@ const posts = [
 export function Journal() {
   return (
     <section className="hidden lg:block">
-      <h2 className="text-center text-[28px] font-bold">Diário da Cunhagem</h2>
-      <p className="mt-3 text-center text-sm text-muted-foreground">
+      <h2 className="text-center text-[28px] leading-[37px] font-bold">
+        Diário da Cunhagem
+      </h2>
+      <p className="mt-3 text-center text-sm leading-[18px] text-muted-foreground">
         Histórias, guias e insights para colecionadores sobre o universo da propriedade
         digital.
       </p>
-      <div className="mt-10 grid grid-cols-4 gap-6">
+      <div className="mt-10 grid grid-cols-4 gap-6 xl:grid-cols-[repeat(4,268px)]">
         {posts.map(({ title, text, meta, image }) => (
           <article key={title} className="overflow-hidden rounded-lg bg-card">
             <img

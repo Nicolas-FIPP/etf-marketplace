@@ -42,6 +42,7 @@ function createNft(index: number): Nft {
     price: highlight?.price ?? (0.02 + index * 0.34).toFixed(2),
     previousPrice: highlight?.previousPrice ?? null,
     trending: index % 4 === 0,
+    rare: highlight?.name.startsWith('Neon') ?? false,
     listedAt: new Date(FIRST_LISTING - index * DAY).toISOString(),
     editions: [
       { id: 'standard', name: 'Padrão', available: 10 },
