@@ -3,8 +3,11 @@ import { createStore } from 'zustand/vanilla'
 import type { User } from '@/contracts/auth'
 import type { NewCartItem } from '@/contracts/cart'
 import type { Nft } from '@/contracts/nft'
+import type { NewOrder, Order } from '@/contracts/order'
+import type { Connection, Wallet } from '@/contracts/wallet'
 import { createCatalog } from './seed'
 import users from './users.json'
+import wallets from './wallets.json'
 
 export interface StoredUser extends User {
   passwordHash: string
@@ -18,7 +21,16 @@ interface StoredSession {
 export interface StoredCart {
   items: (NewCartItem & { id: string })[]
   coupon: string | null
+  checkoutId: string
 }
+
+export interface StoredOrder extends Order {
+  userId: string
+  idempotencyKey: string
+  request: NewOrder
+}
+
+export type PaymentOutcome = Order['status']
 
 interface Database {
   nfts: Nft[]
@@ -26,16 +38,30 @@ interface Database {
   sessions: StoredSession[]
   favorites: Record<string, string[]>
   carts: Record<string, StoredCart>
+  wallets: Record<string, Wallet[]>
+  connections: Record<string, Connection>
+  orders: StoredOrder[]
+  paymentOutcome: PaymentOutcome
 }
 
 function createDatabase(): Database {
-  return { nfts: createCatalog(), users, sessions: [], favorites: {}, carts: {} }
+  return {
+    nfts: createCatalog(),
+    users,
+    sessions: [],
+    favorites: {},
+    carts: {},
+    wallets: wallets as Database['wallets'],
+    connections: {},
+    orders: [],
+    paymentOutcome: 'confirmed',
+  }
 }
 
 export const db = createStore<Database>()(
   persist(createDatabase, {
     name: 'kurio-mock-db',
-    version: 5,
+    version: 6,
     migrate: createDatabase,
   }),
 )

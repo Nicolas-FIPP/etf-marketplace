@@ -1,7 +1,7 @@
 import { createStore, useStore } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-interface SessionState {
+export interface SessionState {
   token: string | null
   expired: boolean
   guestId: string
@@ -28,6 +28,10 @@ export function endSession() {
 
 export function expireSession() {
   sessionStore.setState({ token: null, expired: true })
+}
+
+export function useSession() {
+  return useStore(sessionStore)
 }
 
 export function useSessionState<T>(selector: (state: SessionState) => T) {

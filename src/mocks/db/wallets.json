@@ -1,0 +1,32 @@
+{
+  "user-ana": [
+    {
+      "id": "primary",
+      "nickname": "Principal",
+      "displayName": "Ana Lima",
+      "network": "ethereum",
+      "profileName": "ana.lima",
+      "address": "0xA91F3b7C5d2E8f4061a9B7c3D5e8F1024b6cE82C",
+      "secondaryAddress": "nova.kurio.eth",
+      "provider": "metamask",
+      "referralCode": "KURIO-ANA",
+      "email": "ana@kurio.test",
+      "ensSuffix": ".eth",
+      "ensName": "ana.kurio"
+    },
+    {
+      "id": "secondary",
+      "nickname": "Reserva",
+      "displayName": "Ana Lima",
+      "network": "polygon",
+      "profileName": "ana.reserva",
+      "address": "0x7B42c19E5a3D6f80b1C4e7A9d2F5038e6C1b19E8",
+      "secondaryAddress": "",
+      "provider": "coinbase",
+      "referralCode": "KURIO-ANA",
+      "email": "ana@kurio.test",
+      "ensSuffix": ".eth",
+      "ensName": "reserva.kurio"
+    }
+  ]
+}

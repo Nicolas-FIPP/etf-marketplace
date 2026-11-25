@@ -1,10 +1,13 @@
 import { setupWorker } from 'msw/browser'
 import { mockServer } from './control'
-import { failingHandler } from './failures'
+import { failingHandler, lostResponseHandler } from './failures'
 import { cartHandlers } from './handlers/cart'
 import { favoriteHandlers } from './handlers/favorites'
 import { nftHandlers } from './handlers/nfts'
+import { orderHandlers } from './handlers/orders'
 import { sessionHandlers } from './handlers/session'
+import { walletHandlers } from './handlers/wallets'
+import { resumePayments } from './payments'
 import { realtimeHandlers } from './realtime/server'
 
 const worker = setupWorker(
@@ -12,12 +15,16 @@ const worker = setupWorker(
   ...sessionHandlers,
   ...favoriteHandlers,
   ...cartHandlers,
+  ...walletHandlers,
+  ...orderHandlers,
   ...realtimeHandlers,
 )
 
+const loseResponseOnce = (path: string) => worker.use(lostResponseHandler(path))
 const failOnce = (path: string) => worker.use(failingHandler(path))
 
 export async function startMocks() {
   await worker.start({ onUnhandledRequest: 'bypass', quiet: true })
-  Object.assign(window, { mockServer: { ...mockServer, failOnce } })
+  Object.assign(window, { mockServer: { ...mockServer, failOnce, loseResponseOnce } })
+  resumePayments()
 }

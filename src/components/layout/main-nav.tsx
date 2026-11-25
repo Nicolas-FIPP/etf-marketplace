@@ -4,7 +4,9 @@ import { OutOfScope } from '@/components/out-of-scope'
 export function MainNav() {
   const matchRoute = useMatchRoute()
   const isMarket = Boolean(
-    matchRoute({ to: '/nfts/$id' }) || matchRoute({ to: '/carrinho' }),
+    matchRoute({ to: '/nfts/$id' }) ||
+      matchRoute({ to: '/carrinho' }) ||
+      matchRoute({ to: '/pagamento' }),
   )
 
   return (

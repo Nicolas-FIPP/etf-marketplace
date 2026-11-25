@@ -14,3 +14,14 @@ export function failingHandler(path: string) {
     { once: true },
   )
 }
+
+export function lostResponseHandler(path: string) {
+  return http.post(
+    path,
+    async ({ request }) => {
+      await fetch(request.clone())
+      return HttpResponse.error()
+    },
+    { once: true },
+  )
+}

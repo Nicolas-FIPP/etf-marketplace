@@ -8,6 +8,7 @@ import { AuthDialog } from '@/features/auth/components/auth-dialog'
 import { useSessionLifecycle } from '@/features/auth/use-session-lifecycle'
 import { useCartUpdates } from '@/features/cart/use-cart-updates'
 import { useNftUpdates } from '@/features/catalog/use-nft-updates'
+import { useOrderUpdates } from '@/features/orders/use-order-updates'
 
 export const Route = createRootRoute({
   validateSearch: authSearchSchema,
@@ -18,10 +19,13 @@ export const Route = createRootRoute({
 function RootLayout() {
   useNftUpdates()
   useCartUpdates()
+  useOrderUpdates()
   useSessionLifecycle()
   const matchRoute = useMatchRoute()
   const hasBottomSheet = Boolean(
-    matchRoute({ to: '/nfts/$id' }) || matchRoute({ to: '/carrinho' }),
+    matchRoute({ to: '/nfts/$id' }) ||
+      matchRoute({ to: '/carrinho' }) ||
+      matchRoute({ to: '/pagamento' }),
   )
 
   return (

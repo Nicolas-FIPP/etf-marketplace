@@ -2,10 +2,16 @@ import type { NewCartItem } from '@/contracts/cart'
 import { findNft } from './nfts'
 import { db, type StoredCart } from './store'
 
-const emptyCart: StoredCart = { items: [], coupon: null }
+function createCart(): StoredCart {
+  return { items: [], coupon: null, checkoutId: crypto.randomUUID() }
+}
 
 export function findCart(owner: string) {
-  return db.getState().carts[owner] ?? emptyCart
+  const { carts } = db.getState()
+  const cart = carts[owner] ?? createCart()
+  if (!carts[owner]) db.setState({ carts: { ...carts, [owner]: cart } })
+
+  return cart
 }
 
 export function saveCart(owner: string, changes: Partial<StoredCart>) {
@@ -50,5 +56,20 @@ export function mergeCarts(source: string, target: string) {
   }
 
   saveCart(target, { coupon: findCart(target).coupon ?? guest.coupon })
-  saveCart(source, emptyCart)
+  saveCart(source, createCart())
+}
+
+export function finishCheckout(owner: string) {
+  saveCart(owner, { checkoutId: crypto.randomUUID() })
+}
+
+export function removePurchased(owner: string, purchased: NewCartItem[]) {
+  const items = findCart(owner).items.flatMap((item) => {
+    const bought = purchased.find(
+      ({ nftId, editionId }) => item.id === `${nftId}:${editionId}`,
+    )
+    const quantity = item.quantity - (bought?.quantity ?? 0)
+    return quantity > 0 ? [{ ...item, quantity }] : []
+  })
+  saveCart(owner, { items, coupon: null })
 }

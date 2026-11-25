@@ -1,18 +1,24 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 
-export function CartHeader() {
+interface PageHeaderProps {
+  title: string
+  trail: string
+  backTo: '/' | '/carrinho'
+}
+
+export function PageHeader({ title, trail, backTo }: PageHeaderProps) {
   return (
     <>
-      <header className="relative mx-1 grid h-[35px] place-items-center mt-8 lg:hidden">
+      <header className="relative mx-1 mt-8 grid h-[35px] place-items-center lg:hidden">
         <Link
-          to="/"
+          to={backTo}
           aria-label="Voltar"
           className="circle absolute left-0 size-[35px] border bg-card"
         >
           <ChevronLeft className="size-5 text-muted-foreground" />
         </Link>
-        <h1 className="text-xl font-bold">Carrinho de NFTs</h1>
+        <h1 className="text-xl font-bold">{title}</h1>
       </header>
       <nav
         aria-label="Trilha"
@@ -22,7 +28,7 @@ export function CartHeader() {
         <Link to="/" hash="catalogo">
           Mercado
         </Link>{' '}
-        / Carrinho
+        / {trail}
       </nav>
     </>
   )
