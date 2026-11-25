@@ -1,7 +1,5 @@
 import { HttpStatusCode } from 'axios'
-import { mapValues } from 'es-toolkit'
 import { HttpResponse, http } from 'msw'
-import { z } from 'zod'
 import { credentialsSchema, signUpSchema, type User } from '@/contracts/auth'
 import { mergeCarts } from '../db/carts'
 import {
@@ -12,12 +10,13 @@ import {
   openSession,
 } from '../db/users'
 import { authenticated, findGuest } from './auth'
-import { conflict, invalid, invalidCredentials, noContent } from './responses'
-
-function fieldErrors(error: z.ZodError) {
-  const { fieldErrors } = z.flattenError(error)
-  return mapValues(fieldErrors as Record<string, string[]>, ([message = '']) => message)
-}
+import {
+  conflict,
+  fieldErrors,
+  invalid,
+  invalidCredentials,
+  noContent,
+} from './responses'
 
 function signIn(request: Request, user: User) {
   mergeCarts(findGuest(request), user.id)

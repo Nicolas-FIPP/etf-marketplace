@@ -1,5 +1,7 @@
 import { HttpResponse, http } from 'msw'
+import { z } from 'zod'
 import { couponSchema, newCartItemSchema, quantitySchema } from '@/contracts/cart'
+import { networks } from '@/contracts/nft'
 import { findItem, findStock, putItem, removeItem, saveCart } from '../db/carts'
 import { findCoupon } from '../db/coupons'
 import { createQuote, listItems } from '../db/quotes'
@@ -13,6 +15,8 @@ import {
   outOfStock,
 } from './responses'
 
+const networkSchema = z.enum(networks).catch('ethereum')
+
 export const cartHandlers = [
   http.get(
     '/api/cart',
@@ -21,7 +25,11 @@ export const cartHandlers = [
 
   http.get(
     '/api/cart/quote',
-    owned(({ owner }) => HttpResponse.json(createQuote(owner))),
+    owned(({ owner, request }) => {
+      const { searchParams } = new URL(request.url)
+      const network = networkSchema.parse(searchParams.get('network'))
+      return HttpResponse.json(createQuote(owner, network))
+    }),
   ),
 
   http.post(

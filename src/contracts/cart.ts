@@ -23,6 +23,8 @@ export const couponSchema = z.object({
 })
 
 export const quoteSchema = z.object({
+  id: z.string(),
+  checkoutId: z.string(),
   coupon: z.string().nullable(),
   subtotal: ethSchema,
   discount: ethSchema,
