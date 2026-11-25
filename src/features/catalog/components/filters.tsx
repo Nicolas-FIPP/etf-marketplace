@@ -1,3 +1,4 @@
+import { Skeleton } from '@/components/ui/skeleton'
 import type { NftPage } from '@/contracts/nft'
 import { collectionLabels, networkLabels } from '../labels'
 import { useCatalogFilters } from '../use-catalog-filters'
@@ -13,11 +14,15 @@ export function Filters({ facets }: { facets?: NftPage['facets'] }) {
         title="Coleções"
         labels={collectionLabels}
         counts={facets?.collections}
-        countsClassName="pr-3 font-bold"
+        countClassName="pr-3 font-bold"
         selected={filters.collections}
         onChange={(collections) => updateFilters({ collections })}
       />
-      <PriceFilter key={`${filters.minPrice}-${filters.maxPrice}`} />
+      {facets ? (
+        <PriceFilter key={`${filters.minPrice}-${filters.maxPrice}`} {...facets.price} />
+      ) : (
+        <Skeleton className="h-[134px]" />
+      )}
       <FilterGroup
         title="Rede"
         labels={networkLabels}

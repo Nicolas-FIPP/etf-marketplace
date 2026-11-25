@@ -1,8 +1,15 @@
 import { Link } from '@tanstack/react-router'
+import { range } from 'es-toolkit'
 import { ChevronRight } from 'lucide-react'
+import { tv } from 'tailwind-variants/lite'
 
-const ITEM =
-  'grid size-[35px] place-items-center rounded-sm border text-lg aria-[current=page]:border-primary aria-[current=page]:bg-primary aria-[current=page]:font-bold aria-[current=page]:text-primary-foreground'
+const pageLink = tv({
+  base: [
+    'grid size-[35px] place-items-center rounded-sm border text-lg',
+    'aria-[current=page]:border-primary aria-[current=page]:bg-primary',
+    'aria-[current=page]:font-bold aria-[current=page]:text-primary-foreground',
+  ],
+})
 
 interface PaginationProps {
   page: number
@@ -10,7 +17,7 @@ interface PaginationProps {
 }
 
 export function Pagination({ page, totalPages }: PaginationProps) {
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1)
+  const pages = range(1, totalPages + 1)
 
   return (
     <nav
@@ -47,7 +54,7 @@ function PageLink({ page, current, label, children }: PageLinkProps) {
       activeProps={{ 'aria-current': undefined }}
       aria-current={current ? 'page' : undefined}
       aria-label={label ?? `Página ${page}`}
-      className={ITEM}
+      className={pageLink()}
     >
       {children}
     </Link>

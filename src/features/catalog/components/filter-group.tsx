@@ -1,10 +1,10 @@
-import { cn } from 'cn'
+import { FilterOption } from './filter-option'
 
 interface FilterGroupProps<Value extends string> {
   title: string
   labels: Record<Value, string>
   counts?: Record<Value, number>
-  countsClassName?: string
+  countClassName?: string
   selected?: Value[]
   onChange: (selected: Value[]) => void
 }
@@ -13,45 +13,31 @@ export function FilterGroup<Value extends string>({
   title,
   labels,
   counts,
-  countsClassName,
+  countClassName,
   selected = [],
   onChange,
 }: FilterGroupProps<Value>) {
-  function toggle(value: Value) {
-    const isSelected = selected.includes(value)
-    onChange(
-      isSelected ? selected.filter((item) => item !== value) : [...selected, value],
-    )
+  const options = Object.keys(labels) as Value[]
+
+  function toggle(value: Value, checked: boolean) {
+    const others = selected.filter((item) => item !== value)
+    onChange(checked ? [...others, value] : others)
   }
 
   return (
     <fieldset>
       <legend className="text-lg font-bold">{title}</legend>
       <div className="pt-1.5 pl-3">
-        {(Object.entries(labels) as [Value, string][]).map(([value, label]) => {
-          const isSelected = selected.includes(value)
-
-          return (
-            <label
-              key={value}
-              className={cn(
-                'flex h-10 cursor-pointer items-center justify-between text-[15px] text-muted-foreground has-focus-visible:outline-2',
-                isSelected && 'text-highlight underline underline-offset-4',
-              )}
-            >
-              <input
-                type="checkbox"
-                className="sr-only"
-                checked={isSelected}
-                onChange={() => toggle(value)}
-              />
-              {label}
-              <span aria-hidden className={countsClassName}>
-                ({counts?.[value] ?? '–'})
-              </span>
-            </label>
-          )
-        })}
+        {options.map((value) => (
+          <FilterOption
+            key={value}
+            label={labels[value]}
+            count={counts?.[value]}
+            countClassName={countClassName}
+            checked={selected.includes(value)}
+            onChange={(checked) => toggle(value, checked)}
+          />
+        ))}
       </div>
     </fieldset>
   )
