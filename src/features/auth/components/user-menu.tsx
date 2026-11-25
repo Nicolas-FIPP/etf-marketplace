@@ -1,0 +1,29 @@
+import type { ReactNode } from 'react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import type { User } from '@/contracts/auth'
+import { useLogout } from '../mutations'
+
+interface UserMenuProps {
+  user: User
+  children: ReactNode
+}
+
+export function UserMenu({ user, children }: UserMenuProps) {
+  const logout = useLogout()
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+        <DropdownMenuItem onSelect={() => logout.mutate()}>Sair</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}

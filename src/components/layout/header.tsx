@@ -1,8 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import CartIcon from '@/assets/icons/cart.svg?react'
-import LogoutIcon from '@/assets/icons/logout.svg?react'
 import { OutOfScope } from '@/components/out-of-scope'
-import { Button } from '@/components/ui/button'
+import { AccountButton } from '@/features/auth/components/account-button'
 import { SearchSheet } from '@/features/catalog/components/search-sheet'
 import { MainNav } from './main-nav'
 
@@ -19,11 +18,7 @@ export function Header() {
           <OutOfScope aria-label="Carrinho">
             <CartIcon />
           </OutOfScope>
-          <Button asChild className="h-[35px] w-[100px] gap-1 px-0 text-base">
-            <OutOfScope>
-              <LogoutIcon /> Entrar
-            </OutOfScope>
-          </Button>
+          <AccountButton />
         </div>
       </div>
     </header>

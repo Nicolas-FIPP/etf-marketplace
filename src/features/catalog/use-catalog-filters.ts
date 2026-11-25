@@ -1,10 +1,10 @@
 import { getRouteApi } from '@tanstack/react-router'
-import type { NftFilters } from '@/contracts/nft'
+import { type NftFilters, nftFiltersSchema } from '@/contracts/nft'
 
 const route = getRouteApi('/')
 
 export function useCatalogFilters() {
-  const filters = route.useSearch()
+  const filters = nftFiltersSchema.parse(route.useSearch())
   const navigate = route.useNavigate()
 
   function updateFilters(changes: Partial<NftFilters>) {
