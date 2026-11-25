@@ -3,9 +3,13 @@ import { connectionSchema, walletsSchema } from '@/contracts/wallet'
 import { usePrivateKey } from '@/features/auth/queries'
 import { api } from '@/lib/api'
 
+export function useWalletsKey() {
+  return [...usePrivateKey(), 'wallets']
+}
+
 export function useWallets() {
   return useQuery({
-    queryKey: [...usePrivateKey(), 'wallets'],
+    queryKey: useWalletsKey(),
     queryFn: async ({ signal }) => {
       const { data } = await api.get('/wallets', { signal })
       return walletsSchema.parse(data)

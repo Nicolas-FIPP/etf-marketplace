@@ -14,8 +14,11 @@ import { Route as PrivateRouteImport } from './routes/_private'
 import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PrivateAccountRouteImport } from './routes/_private/_account'
 import { Route as PrivatePagamentoRouteImport } from './routes/_private/pagamento'
 import { Route as NftsIdRouteImport } from './routes/nfts.$id'
+import { Route as PrivateAccountCarteirasRouteImport } from './routes/_private/_account/carteiras'
+import { Route as PrivateAccountPerfilRouteImport } from './routes/_private/_account/perfil'
 import { Route as PrivatePedidosIdRouteImport } from './routes/_private/pedidos.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -42,6 +45,10 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivateAccountRoute = PrivateAccountRouteImport.update({
+  id: '/_account',
+  getParentRoute: () => PrivateRoute,
+} as any)
 const PrivatePagamentoRoute = PrivatePagamentoRouteImport.update({
   id: '/pagamento',
   path: '/pagamento',
@@ -51,6 +58,16 @@ const NftsIdRoute = NftsIdRouteImport.update({
   id: '/nfts/$id',
   path: '/nfts/$id',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PrivateAccountCarteirasRoute = PrivateAccountCarteirasRouteImport.update({
+  id: '/carteiras',
+  path: '/carteiras',
+  getParentRoute: () => PrivateAccountRoute,
+} as any)
+const PrivateAccountPerfilRoute = PrivateAccountPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => PrivateAccountRoute,
 } as any)
 const PrivatePedidosIdRoute = PrivatePedidosIdRouteImport.update({
   id: '/pedidos/$id',
@@ -65,6 +82,8 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/pagamento': typeof PrivatePagamentoRoute
   '/nfts/$id': typeof NftsIdRoute
+  '/carteiras': typeof PrivateAccountCarteirasRoute
+  '/perfil': typeof PrivateAccountPerfilRoute
   '/pedidos/$id': typeof PrivatePedidosIdRoute
 }
 export interface FileRoutesByTo {
@@ -74,6 +93,8 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/pagamento': typeof PrivatePagamentoRoute
   '/nfts/$id': typeof NftsIdRoute
+  '/carteiras': typeof PrivateAccountCarteirasRoute
+  '/perfil': typeof PrivateAccountPerfilRoute
   '/pedidos/$id': typeof PrivatePedidosIdRoute
 }
 export interface FileRoutesById {
@@ -83,8 +104,11 @@ export interface FileRoutesById {
   '/cadastro': typeof CadastroRoute
   '/carrinho': typeof CarrinhoRoute
   '/login': typeof LoginRoute
+  '/_private/_account': typeof PrivateAccountRouteWithChildren
   '/_private/pagamento': typeof PrivatePagamentoRoute
   '/nfts/$id': typeof NftsIdRoute
+  '/_private/_account/carteiras': typeof PrivateAccountCarteirasRoute
+  '/_private/_account/perfil': typeof PrivateAccountPerfilRoute
   '/_private/pedidos/$id': typeof PrivatePedidosIdRoute
 }
 export interface FileRouteTypes {
@@ -96,6 +120,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/pagamento'
     | '/nfts/$id'
+    | '/carteiras'
+    | '/perfil'
     | '/pedidos/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -105,6 +131,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/pagamento'
     | '/nfts/$id'
+    | '/carteiras'
+    | '/perfil'
     | '/pedidos/$id'
   id:
     | '__root__'
@@ -113,8 +141,11 @@ export interface FileRouteTypes {
     | '/cadastro'
     | '/carrinho'
     | '/login'
+    | '/_private/_account'
     | '/_private/pagamento'
     | '/nfts/$id'
+    | '/_private/_account/carteiras'
+    | '/_private/_account/perfil'
     | '/_private/pedidos/$id'
   fileRoutesById: FileRoutesById
 }
@@ -164,6 +195,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_private/_account': {
+      id: '/_private/_account'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PrivateAccountRouteImport
+      parentRoute: typeof PrivateRoute
+    }
     '/_private/pagamento': {
       id: '/_private/pagamento'
       path: '/pagamento'
@@ -178,6 +216,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NftsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_private/_account/carteiras': {
+      id: '/_private/_account/carteiras'
+      path: '/carteiras'
+      fullPath: '/carteiras'
+      preLoaderRoute: typeof PrivateAccountCarteirasRouteImport
+      parentRoute: typeof PrivateAccountRoute
+    }
+    '/_private/_account/perfil': {
+      id: '/_private/_account/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PrivateAccountPerfilRouteImport
+      parentRoute: typeof PrivateAccountRoute
+    }
     '/_private/pedidos/$id': {
       id: '/_private/pedidos/$id'
       path: '/pedidos/$id'
@@ -188,12 +240,28 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface PrivateAccountRouteChildren {
+  PrivateAccountCarteirasRoute: typeof PrivateAccountCarteirasRoute
+  PrivateAccountPerfilRoute: typeof PrivateAccountPerfilRoute
+}
+
+const PrivateAccountRouteChildren: PrivateAccountRouteChildren = {
+  PrivateAccountCarteirasRoute: PrivateAccountCarteirasRoute,
+  PrivateAccountPerfilRoute: PrivateAccountPerfilRoute,
+}
+
+const PrivateAccountRouteWithChildren = PrivateAccountRoute._addFileChildren(
+  PrivateAccountRouteChildren,
+)
+
 interface PrivateRouteChildren {
+  PrivateAccountRoute: typeof PrivateAccountRouteWithChildren
   PrivatePagamentoRoute: typeof PrivatePagamentoRoute
   PrivatePedidosIdRoute: typeof PrivatePedidosIdRoute
 }
 
 const PrivateRouteChildren: PrivateRouteChildren = {
+  PrivateAccountRoute: PrivateAccountRouteWithChildren,
   PrivatePagamentoRoute: PrivatePagamentoRoute,
   PrivatePedidosIdRoute: PrivatePedidosIdRoute,
 }

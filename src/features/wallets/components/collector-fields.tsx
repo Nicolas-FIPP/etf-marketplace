@@ -1,21 +1,20 @@
-import { zipObject } from 'es-toolkit'
+import { cn } from 'cn'
 import type { ReactNode } from 'react'
 import { SelectField } from '@/components/select-field'
 import { TextField } from '@/components/text-field'
-import { ensSuffixes } from '@/contracts/wallet'
 import { networkLabels } from '@/features/catalog/labels'
 import { providerLabels } from '../labels'
-
-const suffixLabels = zipObject([...ensSuffixes], [...ensSuffixes])
+import { EnsField } from './ens-field'
 
 interface CollectorFieldsProps {
   identity: ReactNode
   ensName?: ReactNode
+  className?: string
 }
 
-export function CollectorFields({ identity, ensName }: CollectorFieldsProps) {
+export function CollectorFields({ identity, ensName, className }: CollectorFieldsProps) {
   return (
-    <div className="grid gap-x-6 gap-y-[19px] sm:grid-cols-2">
+    <div className={cn('grid gap-x-6 gap-y-[19px] sm:grid-cols-2', className)}>
       <TextField name="displayName" label="Nome de exibição" required />
       {identity}
       <SelectField
@@ -45,15 +44,7 @@ export function CollectorFields({ identity, ensName }: CollectorFieldsProps) {
       />
       <TextField name="referralCode" label="Código de indicação" required />
       <TextField name="email" label="E-mail" type="email" required />
-      <div className="flex items-end gap-2.5 [&>:last-child:not(:first-child)]:flex-1">
-        <SelectField
-          name="ensSuffix"
-          label="Nome ENS"
-          options={suffixLabels}
-          className="w-[78px] gap-1 px-2.5"
-        />
-        {ensName}
-      </div>
+      <EnsField>{ensName}</EnsField>
     </div>
   )
 }
