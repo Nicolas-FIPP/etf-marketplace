@@ -5,6 +5,7 @@ import { cartHandlers } from './handlers/cart'
 import { favoriteHandlers } from './handlers/favorites'
 import { nftHandlers } from './handlers/nfts'
 import { orderHandlers } from './handlers/orders'
+import { profileHandlers } from './handlers/profile'
 import { sessionHandlers } from './handlers/session'
 import { walletHandlers } from './handlers/wallets'
 import { resumePayments } from './payments'
@@ -17,6 +18,7 @@ const worker = setupWorker(
   ...cartHandlers,
   ...walletHandlers,
   ...orderHandlers,
+  ...profileHandlers,
   ...realtimeHandlers,
 )
 
