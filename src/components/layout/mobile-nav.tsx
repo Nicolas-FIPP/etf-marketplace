@@ -20,14 +20,15 @@ export function MobileNav() {
         <div className="flex gap-7">
           <Link
             to="/"
+            activeOptions={{ exact: true, includeSearch: false }}
             aria-label="Início"
-            className={mobileNav.item({ class: 'text-highlight' })}
+            className={mobileNav.item()}
           >
             <HomeIcon />
           </Link>
-          <OutOfScope aria-label="Favoritos" className={mobileNav.item()}>
+          <Link to="/favoritos" aria-label="Favoritos" className={mobileNav.item()}>
             <HeartIcon />
-          </OutOfScope>
+          </Link>
         </div>
         <div className="flex gap-4">
           <CartLink className={mobileNav.item()}>

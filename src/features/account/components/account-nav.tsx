@@ -1,4 +1,4 @@
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, linkOptions, useNavigate } from '@tanstack/react-router'
 import {
   Download,
   Heart,
@@ -13,14 +13,11 @@ import { OutOfScope } from '@/components/out-of-scope'
 import { useLogout } from '@/features/auth/mutations'
 import { accountNav } from './account-nav.styles'
 
-const links = [
-  { to: '/perfil', label: 'Dados do perfil', Icon: User },
-  { to: '/carteiras', label: 'Carteiras', Icon: MapPin },
-] as const
-
-const unavailable = [
+const items = [
+  { label: 'Dados do perfil', Icon: User, link: linkOptions({ to: '/perfil' }) },
+  { label: 'Carteiras', Icon: MapPin, link: linkOptions({ to: '/carteiras' }) },
   { label: 'Atividade', Icon: ShoppingCart },
-  { label: 'Lista de interesse', Icon: Heart },
+  { label: 'Lista de interesse', Icon: Heart, link: linkOptions({ to: '/favoritos' }) },
   { label: 'Ofertas', Icon: SquareActivity },
   { label: 'Arquivos baixados', Icon: Download },
   { label: 'Suporte', Icon: TriangleAlert },
@@ -36,16 +33,17 @@ export function AccountNav() {
       <h2 className="hidden px-2.5 pt-2 pb-2.5 text-subtitle leading-4 lg:block">
         Meu perfil
       </h2>
-      {links.map(({ to, label, Icon }) => (
-        <Link key={to} to={to} className={accountNav.item()}>
-          <Icon className={accountNav.icon()} /> {label}
-        </Link>
-      ))}
-      {unavailable.map(({ label, Icon }) => (
-        <OutOfScope key={label} className={accountNav.item({ class: 'max-lg:hidden' })}>
-          <Icon className={accountNav.icon()} /> {label}
-        </OutOfScope>
-      ))}
+      {items.map(({ label, Icon, link }) =>
+        link ? (
+          <Link key={label} {...link} className={accountNav.item()}>
+            <Icon className={accountNav.icon()} /> {label}
+          </Link>
+        ) : (
+          <OutOfScope key={label} className={accountNav.item({ class: 'max-lg:hidden' })}>
+            <Icon className={accountNav.icon()} /> {label}
+          </OutOfScope>
+        ),
+      )}
       <button
         type="button"
         onClick={() => logout.mutateAsync().then(goHome, goHome)}

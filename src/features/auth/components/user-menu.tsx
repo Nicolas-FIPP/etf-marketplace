@@ -15,7 +15,7 @@ interface UserMenuProps {
   children: ReactNode
 }
 
-export default function UserMenu({ user, children }: UserMenuProps) {
+export function UserMenu({ user, children }: UserMenuProps) {
   const logout = useLogout()
 
   return (
@@ -28,6 +28,9 @@ export default function UserMenu({ user, children }: UserMenuProps) {
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/carteiras">Carteiras</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link to="/favoritos">Lista de interesse</Link>
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => logout.mutate()}>Sair</DropdownMenuItem>
       </DropdownMenuContent>
