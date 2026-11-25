@@ -1,19 +1,18 @@
 import type { Wallet } from '@/contracts/wallet'
-import { networkLabels } from '@/features/catalog/labels'
-import { shortAddress } from '@/lib/format'
 import { checkout } from './checkout.styles'
+import { WalletCard } from './wallet-card'
 
 interface WalletCardsProps {
   wallets: Wallet[]
-  address: string
+  selectedId?: Wallet['id']
   onSelect: (wallet: Wallet) => void
 }
 
-export function WalletCards({ wallets, address, onSelect }: WalletCardsProps) {
-  const other = wallets.find((wallet) => wallet.address !== address)
+export function WalletCards({ wallets, selectedId, onSelect }: WalletCardsProps) {
+  const other = wallets.find(({ id }) => id !== selectedId)
 
   return (
-    <fieldset className="mt-4 space-y-5 lg:hidden">
+    <fieldset className={checkout.wallets()}>
       <legend className="mb-4 flex w-full justify-between leading-4 font-bold">
         Carteira conectada
         {other && (
@@ -27,23 +26,12 @@ export function WalletCards({ wallets, address, onSelect }: WalletCardsProps) {
         )}
       </legend>
       {wallets.map((wallet) => (
-        <label key={wallet.id} className={checkout.card()}>
-          <input
-            type="radio"
-            name="wallet"
-            checked={wallet.address === address}
-            onChange={() => onSelect(wallet)}
-            className={checkout.radio()}
-          />
-          <span className="text-sm leading-[22px] text-muted-foreground">
-            <strong className="block text-base leading-6 text-foreground">
-              {wallet.nickname}
-            </strong>
-            {wallet.secondaryAddress || shortAddress(wallet.address)}
-            <br />
-            Rede {networkLabels[wallet.network]}
-          </span>
-        </label>
+        <WalletCard
+          key={wallet.id}
+          wallet={wallet}
+          selected={wallet.id === selectedId}
+          onSelect={() => onSelect(wallet)}
+        />
       ))}
     </fieldset>
   )

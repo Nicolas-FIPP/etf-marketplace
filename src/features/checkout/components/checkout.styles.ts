@@ -4,6 +4,7 @@ export const checkout = tv({
   slots: {
     layout:
       'max-lg:mx-1 lg:grid lg:grid-cols-[763fr_405fr] lg:items-start lg:gap-8 lg:mt-8',
+    wallets: 'mt-4 space-y-5 lg:hidden',
     radio: [
       'size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-primary/40 p-[3px]',
       'checked:border-primary checked:bg-primary checked:bg-clip-content lg:border-primary',
@@ -21,7 +22,7 @@ export const checkout = tv({
     ],
     submit: [
       'h-[60px] rounded-full text-[15px] font-bold',
-      'max-lg:fixed max-lg:inset-x-7 max-lg:bottom-8 max-lg:z-40',
+      'max-lg:mt-6 pinned:fixed pinned:inset-x-7 pinned:bottom-8 pinned:z-40',
       'lg:mt-6 lg:h-[45px] lg:rounded-md lg:bg-primary lg:bg-none',
     ],
   },

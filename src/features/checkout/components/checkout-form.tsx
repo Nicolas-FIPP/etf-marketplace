@@ -22,17 +22,19 @@ interface CheckoutFormProps {
 }
 
 export function CheckoutForm({ user, wallets, items }: CheckoutFormProps) {
-  const { form, selectWallet } = useCheckoutForm(user, wallets)
+  const { form, selectedId, selectWallet } = useCheckoutForm(user, wallets)
   const { control, handleSubmit } = form
   const [confirming, setConfirming] = useState<Checkout>()
-  const [address, network] = useWatch({ control, name: ['address', 'network'] })
+  const network = useWatch({ control, name: 'network' })
   const { data: quote, isFetching } = useQuote(network)
+
+  const walletSelection = { wallets, selectedId, onSelect: selectWallet }
 
   return (
     <FormProvider {...form}>
       <div className={checkout.layout()}>
-        <WalletCards wallets={wallets} address={address} onSelect={selectWallet} />
-        <CollectorSection wallets={wallets} address={address} onSelect={selectWallet} />
+        <WalletCards {...walletSelection} />
+        <CollectorSection {...walletSelection} />
         <div className="flex flex-col">
           <OrderSummary items={items} quote={quote} updating={isFetching} />
           <div className="max-lg:order-first">

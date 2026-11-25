@@ -1,4 +1,6 @@
 import { cn } from 'cn'
+import { isEmptyObject } from 'es-toolkit'
+import { useFormState } from 'react-hook-form'
 import { TextField } from '@/components/text-field'
 import { TextareaField } from '@/components/textarea-field'
 import type { Wallet } from '@/contracts/wallet'
@@ -7,16 +9,22 @@ import { checkout } from './checkout.styles'
 
 interface CollectorSectionProps {
   wallets: Wallet[]
-  address: string
+  selectedId?: Wallet['id']
   onSelect: (wallet?: Wallet) => void
 }
 
-export function CollectorSection({ wallets, address, onSelect }: CollectorSectionProps) {
+export function CollectorSection({
+  wallets,
+  selectedId,
+  onSelect,
+}: CollectorSectionProps) {
+  const { errors } = useFormState()
   const [primary, secondary] = wallets
-  const usesOther = address !== primary?.address
+  const usesOther = selectedId !== primary?.id
+  const usesCards = wallets.length > 0 && isEmptyObject(errors)
 
   return (
-    <section className={cn('mt-8 lg:mt-0', wallets.length > 0 && 'max-lg:hidden')}>
+    <section className={cn('mt-8 lg:mt-0', usesCards && 'max-lg:hidden')}>
       <h2 className="mb-[18px] text-section">Perfil do colecionador</h2>
       <CollectorFields
         identity={<TextField name="username" label="Nome de usuário" required />}
