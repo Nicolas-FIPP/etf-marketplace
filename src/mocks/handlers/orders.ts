@@ -2,13 +2,20 @@ import { HttpStatusCode } from 'axios'
 import { isEqual } from 'es-toolkit'
 import { HttpResponse, http } from 'msw'
 import { newOrderSchema } from '@/contracts/order'
-import { createOrder, findAttempt, findOrder, listOrders } from '../db/orders'
+import {
+  createOrder,
+  findAttempt,
+  findOrder,
+  listOrders,
+  orderExists,
+} from '../db/orders'
 import { createQuote } from '../db/quotes'
 import { findConnection } from '../db/wallets'
 import { processPayment } from '../payments'
 import { authenticated } from './auth'
 import {
   fieldErrors,
+  forbidden,
   idempotencyConflict,
   invalid,
   notFound,
@@ -25,8 +32,11 @@ export const orderHandlers = [
   http.get(
     '/api/orders/:id',
     authenticated(({ user, params }) => {
-      const order = findOrder(user.id, params.id as string)
-      return order ? HttpResponse.json(order) : notFound('Pedido não encontrado.')
+      const id = params.id as string
+      const order = findOrder(user.id, id)
+      if (order) return HttpResponse.json(order)
+
+      return orderExists(id) ? forbidden() : notFound('Pedido não encontrado.')
     }),
   ),
 

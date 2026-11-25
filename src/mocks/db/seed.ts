@@ -1,7 +1,7 @@
 import Big from 'big.js'
 import { subDays } from 'date-fns'
 import { range } from 'es-toolkit'
-import { collections, type Nft, networks } from '@/contracts/nft'
+import { collections, type Network, type Nft, networks } from '@/contracts/nft'
 import featured from './featured.json'
 
 interface Highlight {
@@ -15,6 +15,12 @@ interface Highlight {
 
 const CATALOG_SIZE = 36
 const images = ['emerald-ape', 'sage-nomad', 'neon-vessel', 'golden-beat'] as const
+
+const networkNames: Record<Network, string> = {
+  ethereum: 'Ethereum',
+  polygon: 'Polygon',
+  solana: 'Solana',
+}
 
 const views = ['front', 'left', 'right', 'detail']
 
@@ -37,13 +43,13 @@ function createHighlight(index: number): Highlight {
 
 function createNft(index: number): Nft {
   const highlight: Highlight = featured[index] ?? createHighlight(index)
+  const network = cycle(networks, Math.floor(index / 2))
   const image = `/nfts/${highlight.image}.webp`
 
   return {
     id: `nft-${index + 1}`,
     name: highlight.name,
-    description:
-      'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na rede, com arte desbloqueável e acesso para colecionadores.',
+    description: `Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na ${networkNames[network]}, com arte desbloqueável e acesso para colecionadores.`,
     creator: 'Nova Sato',
     series: 'Kurio Apes',
     tokenId: `#0${highlight.name.split('#')[1]}`,
@@ -54,7 +60,7 @@ function createNft(index: number): Nft {
     image,
     gallery: views.map((id) => ({ id, src: image })),
     collection: cycle(collections, index),
-    network: cycle(networks, Math.floor(index / 2)),
+    network,
     price: highlight.price,
     previousPrice: highlight.previousPrice ?? null,
     trending: index % 4 === 0,

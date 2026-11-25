@@ -42,6 +42,10 @@ export function findOrder(userId: string, id: string) {
   return listOrders(userId).find((order) => order.id === id)
 }
 
+export function orderExists(id: string) {
+  return db.getState().orders.some((order) => order.id === id)
+}
+
 export function findAttempt(userId: string, idempotencyKey: string) {
   return db
     .getState()
