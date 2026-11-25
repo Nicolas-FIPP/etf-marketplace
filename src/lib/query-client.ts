@@ -1,11 +1,12 @@
 import { QueryClient } from '@tanstack/react-query'
-import { isAxiosError } from 'axios'
+import { HttpStatusCode, isAxiosError } from 'axios'
 
 const MAX_RETRIES = 2
 
 function shouldRetry(failures: number, error: Error) {
   const status = isAxiosError(error) ? error.response?.status : undefined
-  const isClientError = status !== undefined && status < 500
+  const isClientError =
+    status !== undefined && status < HttpStatusCode.InternalServerError
   return !isClientError && failures < MAX_RETRIES
 }
 

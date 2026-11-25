@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Emerald Ape #042",
+    "image": "emerald-ape",
+    "price": "1.19",
+    "attributes": ["Óculos", "Esmeralda", "Raro"]
+  },
+  { "name": "Sage Nomad #009", "image": "sage-nomad", "price": "1.69" },
+  {
+    "name": "Neon Vessel #552",
+    "image": "neon-vessel",
+    "price": "1.99",
+    "previousPrice": "2.29",
+    "rare": true
+  },
+  { "name": "Cosmic Bloom #118", "image": "sage-nomad", "price": "1.29" },
+  { "name": "Violet Nomad #314", "image": "sage-nomad", "price": "1.39" },
+  { "name": "Ivory Baron #088", "image": "neon-vessel", "price": "1.79" },
+  { "name": "Golden Beat #207", "image": "golden-beat", "price": "0.99" },
+  { "name": "Golden Echo #183", "image": "golden-beat", "price": "1.09" },
+  { "name": "Golden Signal #160", "image": "golden-beat", "price": "0.39" }
+]

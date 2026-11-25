@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/nfts/nft-001')
+  await page.goto('/nfts/nft-1')
   await expect(page.getByRole('heading', { name: 'Emerald Ape #042' })).toBeVisible()
   await page.waitForFunction(() => window.mockServer.connectedClients() > 0)
 })
@@ -16,7 +16,7 @@ test('limits the quantity to the selected edition', async ({ page }) => {
 })
 
 test('blocks unavailable editions', async ({ page }) => {
-  await page.goto('/nfts/nft-002')
+  await page.goto('/nfts/nft-2')
 
   await expect(page.getByRole('radio', { name: '1/1 esgotada' })).toBeDisabled()
   await expect(page.getByRole('radio', { name: '1/50' })).toBeChecked()
@@ -24,7 +24,7 @@ test('blocks unavailable editions', async ({ page }) => {
 
 test('reacts to price and availability changes', async ({ page }) => {
   await page.evaluate(() =>
-    window.mockServer.changeNft('nft-001', {
+    window.mockServer.changeNft('nft-1', {
       price: '2.75',
       editions: [{ id: 'fifty', name: '1/50', available: 0 }],
     }),

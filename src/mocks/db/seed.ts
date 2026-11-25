@@ -1,57 +1,66 @@
+import Big from 'big.js'
+import { subDays } from 'date-fns'
+import { range } from 'es-toolkit'
 import { collections, type Nft, networks } from '@/contracts/nft'
+import featured from './featured.json'
+
+interface Highlight {
+  name: string
+  image: string
+  price: string
+  previousPrice?: string
+  attributes?: string[]
+  rare?: boolean
+}
 
 const CATALOG_SIZE = 36
-const APES_COUNT = 16
-const FIRST_LISTING = Date.UTC(2026, 8, 1)
-const DAY = 86_400_000
+const images = ['emerald-ape', 'sage-nomad', 'neon-vessel', 'golden-beat'] as const
 
-const images = ['emerald-ape', 'sage-nomad', 'neon-vessel', 'golden-beat']
+const views = ['front', 'left', 'right', 'detail']
 
-const featured = [
-  { name: 'Emerald Ape #042', image: 'emerald-ape', price: '1.19' },
-  { name: 'Sage Nomad #009', image: 'sage-nomad', price: '1.69' },
-  {
-    name: 'Neon Vessel #552',
-    image: 'neon-vessel',
-    price: '1.99',
-    previousPrice: '2.29',
-  },
-  { name: 'Cosmic Bloom #118', image: 'sage-nomad', price: '1.29' },
-  { name: 'Violet Nomad #314', image: 'sage-nomad', price: '1.39' },
-  { name: 'Ivory Baron #088', image: 'neon-vessel', price: '1.79' },
-  { name: 'Golden Beat #207', image: 'golden-beat', price: '0.99' },
-  { name: 'Golden Echo #183', image: 'golden-beat', price: '1.09' },
-  { name: 'Golden Signal #160', image: 'golden-beat', price: '0.39' },
-]
+export const latestListing = new Date('2026-09-01T00:00:00Z')
 
-function pick<T>(items: readonly T[], index: number) {
+function cycle<T>(items: readonly T[], index: number) {
   return items[index % items.length] as T
 }
 
+function createHighlight(index: number): Highlight {
+  return {
+    name: `Kurio Genesis #${index}`,
+    image: cycle(images, index),
+    price: Big(index - featured.length)
+      .times('0.4723')
+      .plus('0.02')
+      .toFixed(2),
+  }
+}
+
 function createNft(index: number): Nft {
-  const highlight = featured[index]
-  const number = String(index + 1).padStart(3, '0')
+  const highlight: Highlight = featured[index] ?? createHighlight(index)
+  const image = `/nfts/${highlight.image}.webp`
 
   return {
-    id: `nft-${number}`,
-    name: highlight?.name ?? `Kurio Genesis #${number}`,
+    id: `nft-${index + 1}`,
+    name: highlight.name,
     description:
       'Um colecionável digital finalizado à mão da coleção Kurio Editions, verificado na rede, com arte desbloqueável e acesso para colecionadores.',
     creator: 'Nova Sato',
-    series: index < APES_COUNT ? 'Kurio Apes' : 'Kurio Genesis',
-    tokenId: `#0${highlight?.name.slice(-3) ?? number}`,
+    series: 'Kurio Apes',
+    tokenId: `#0${highlight.name.split('#')[1]}`,
     contract: '0x7A42...19E8',
-    attributes: index === 0 ? ['Óculos', 'Esmeralda', 'Raro'] : ['Edição verificada'],
+    attributes: highlight.attributes ?? ['Edição verificada'],
     rating: 4.8,
     reviews: 19,
-    image: `/nfts/${highlight?.image ?? pick(images, index)}.webp`,
-    collection: pick(collections, index),
-    network: pick(networks, Math.floor(index / 2)),
-    price: highlight?.price ?? (0.02 + index * 0.34).toFixed(2),
-    previousPrice: highlight?.previousPrice ?? null,
+    image,
+    gallery: views.map((id) => ({ id, src: image })),
+    collection: cycle(collections, index),
+    network: cycle(networks, Math.floor(index / 2)),
+    price: highlight.price,
+    previousPrice: highlight.previousPrice ?? null,
     trending: index % 4 === 0,
-    rare: highlight?.name.startsWith('Neon') ?? false,
-    listedAt: new Date(FIRST_LISTING - index * DAY).toISOString(),
+    rare: highlight.rare ?? false,
+    listedAt: subDays(latestListing, index).toISOString(),
+    defaultEdition: 'fifty',
     editions: [
       { id: 'unique', name: '1/1', available: (index + 1) % 2 },
       { id: 'ten', name: '1/10', available: 4 },
@@ -63,5 +72,5 @@ function createNft(index: number): Nft {
 }
 
 export function createCatalog() {
-  return Array.from({ length: CATALOG_SIZE }, (_, index) => createNft(index))
+  return range(CATALOG_SIZE).map(createNft)
 }
