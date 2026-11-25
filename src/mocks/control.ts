@@ -1,6 +1,6 @@
 import { updateNft } from './db/nfts'
 import { resetDb } from './db/store'
-import { broadcast, disconnectClients } from './realtime/server'
+import { broadcast, connectedClients, disconnectClients } from './realtime/server'
 
 function changeNft(...args: Parameters<typeof updateNft>) {
   const nft = updateNft(...args)
@@ -13,6 +13,12 @@ function changeNft(...args: Parameters<typeof updateNft>) {
   })
 }
 
-export const mockServer = { changeNft, broadcast, disconnectClients, resetDb }
+export const mockServer = {
+  changeNft,
+  broadcast,
+  connectedClients,
+  disconnectClients,
+  resetDb,
+}
 
 export type MockServer = typeof mockServer

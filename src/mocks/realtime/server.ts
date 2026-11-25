@@ -29,6 +29,10 @@ export function broadcast<Name extends keyof ServerEvents>(
   for (const client of clients) client.emit(name, ...payload)
 }
 
+export function connectedClients() {
+  return clients.size
+}
+
 export function disconnectClients() {
   for (const client of link.clients) client.close()
 }
