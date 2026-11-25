@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from 'lucide-react'
+import FilterIcon from '@/assets/icons/filter.svg?react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -10,13 +10,17 @@ import {
 } from '@/components/ui/sheet'
 import type { NftPage } from '@/contracts/nft'
 import { Filters } from './filters'
+import { SortSelect } from './sort-select'
 
 export function FilterSheet({ facets }: { facets?: NftPage['facets'] }) {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button aria-label="Filtros" className="size-[45px] rounded-xl">
-          <SlidersHorizontal className="size-5" />
+        <Button
+          aria-label="Filtros"
+          className="size-[45px] rounded-xl bg-linear-to-br from-primary/70 to-primary"
+        >
+          <FilterIcon />
         </Button>
       </SheetTrigger>
       <SheetContent className="overflow-y-auto bg-card">
@@ -24,6 +28,7 @@ export function FilterSheet({ facets }: { facets?: NftPage['facets'] }) {
           <SheetTitle>Filtros</SheetTitle>
           <SheetDescription>Refine os NFTs do catálogo.</SheetDescription>
         </SheetHeader>
+        <SortSelect className="mx-5" />
         <Filters facets={facets} />
       </SheetContent>
     </Sheet>

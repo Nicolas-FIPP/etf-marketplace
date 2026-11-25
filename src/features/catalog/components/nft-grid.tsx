@@ -6,7 +6,7 @@ import { NftCard, NftCardSkeleton } from './nft-card'
 
 const PLACEHOLDERS = Array.from({ length: 9 }, (_, index) => `placeholder-${index}`)
 const GRID =
-  'grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:gap-x-[34px] lg:gap-y-[72px]'
+  'grid grid-cols-2 gap-x-4 gap-y-6 max-sm:pb-8 sm:grid-cols-3 lg:gap-x-[34px] lg:gap-y-[72px]'
 
 export function NftGrid({ query }: { query: UseQueryResult<NftPage> }) {
   if (query.isPending) {

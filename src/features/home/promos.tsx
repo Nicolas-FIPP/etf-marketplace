@@ -1,16 +1,16 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import ArrowRightIcon from '@/assets/icons/arrow-right.svg?react'
 import { Button } from '@/components/ui/button'
 
 const promos = [
   {
-    title: 'Lançamentos gênesis de edição limitada',
+    title: 'Lançamentos gênesis\nde edição limitada',
     text: 'Colecione edições escassas diretamente dos criadores antes da revelação pública.',
     image: '/nfts/emerald-ape.webp',
     tab: 'new',
   },
   {
-    title: 'Arte digital selecionada e muito mais',
+    title: 'Arte digital selecionada\ne muito mais',
     text: 'Explore novos artistas, coleções verificadas e obras digitais que definem a cultura.',
     image: '/nfts/neon-vessel.webp',
     tab: 'trending',
@@ -23,7 +23,7 @@ export function Promos() {
       {promos.map(({ title, text, image, tab }) => (
         <article
           key={title}
-          className="flex min-h-[250px] overflow-hidden rounded-lg bg-card"
+          className="relative flex h-[250px] overflow-hidden rounded-lg bg-card"
         >
           <img
             src={image}
@@ -31,12 +31,14 @@ export function Promos() {
             loading="lazy"
             className="w-[287px] rounded-art object-cover"
           />
-          <div className="flex flex-1 flex-col items-end justify-center gap-3 py-5 pr-7 pl-3 text-right">
-            <h2 className="text-lg leading-6 font-bold text-balance">{title}</h2>
-            <p className="text-sm leading-6 text-muted-foreground">{text}</p>
-            <Button asChild className="h-10 w-[140px]">
+          <span className="absolute top-[142px] -left-[191px] size-64 rounded-full border border-primary" />
+          <span className="absolute top-[134px] -left-[199px] size-64 rounded-full border border-primary" />
+          <div className="flex flex-1 flex-col items-end justify-center gap-2 pr-[30px] text-right">
+            <h2 className="text-lg leading-6 font-bold whitespace-pre">{title}</h2>
+            <p className="pl-1 text-sm leading-6 text-muted-foreground">{text}</p>
+            <Button asChild className="h-10 w-[140px] shrink-0">
               <Link to="/" search={{ tab }} hash="catalogo">
-                Explorar <ArrowRight />
+                Explorar <ArrowRightIcon />
               </Link>
             </Button>
           </div>

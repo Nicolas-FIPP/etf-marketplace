@@ -6,7 +6,8 @@
       "*.ts",
       "*.json",
       "!src/routeTree.gen.ts",
-      "!src/components/ui"
+      "!src/components/ui",
+      "!src/assets"
     ]
   },
   "formatter": {

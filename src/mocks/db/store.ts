@@ -8,7 +8,10 @@ interface Database {
 }
 
 export const db = createStore<Database>()(
-  persist((): Database => ({ nfts: createCatalog() }), { name: 'kurio-mock-db' }),
+  persist((): Database => ({ nfts: createCatalog() }), {
+    name: 'kurio-mock-db',
+    version: 1,
+  }),
 )
 
 export function resetDb() {
