@@ -46,7 +46,9 @@ export const orderHandlers = [
       const body = newOrderSchema.safeParse(await request.json())
       if (!body.success) return invalid(fieldErrors(body.error))
 
-      const key = request.headers.get('Idempotency-Key') ?? crypto.randomUUID()
+      const key = request.headers.get('Idempotency-Key')
+      if (!key) return invalid({ idempotencyKey: 'Informe a chave de idempotência.' })
+
       const attempt = findAttempt(user.id, key)
       if (attempt && !isEqual(attempt.request, body.data)) return idempotencyConflict()
       if (attempt) return HttpResponse.json(findOrder(user.id, attempt.id))

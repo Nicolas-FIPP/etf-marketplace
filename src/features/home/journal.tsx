@@ -41,7 +41,8 @@ export function Journal() {
       </CarouselContent>
       <CarouselDots
         label={(index) => `Artigo ${index + 1}`}
-        className="mt-6 justify-center gap-2 *:size-2"
+        className="mt-5 justify-center"
+        dotClassName="size-2"
       />
     </Carousel>
   )

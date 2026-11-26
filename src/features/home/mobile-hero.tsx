@@ -32,7 +32,8 @@ export function MobileHero() {
       </div>
       <CarouselDots
         label={slideLabel}
-        className="absolute inset-x-0 bottom-[5px] justify-center gap-1.5 *:size-[7px]"
+        className="absolute inset-x-0 bottom-0 justify-center"
+        dotClassName="size-[7px]"
       />
     </Carousel>
   )

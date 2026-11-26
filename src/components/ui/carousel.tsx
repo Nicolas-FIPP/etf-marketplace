@@ -98,31 +98,35 @@ function useSelectedSnap(api: CarouselApi) {
 interface CarouselDotsProps {
   label: (index: number) => string
   className?: string
+  dotClassName: string
 }
 
-export function CarouselDots({ label, className }: CarouselDotsProps) {
+export function CarouselDots({ label, className, dotClassName }: CarouselDotsProps) {
   const { api } = useCarousel()
   const { selected, snaps } = useSelectedSnap(api)
+  const names = snaps.map((_, index) => label(index))
 
-  if (snaps.length < 2) return null
+  if (names.length < 2) return null
 
   return (
     <div className={cn('flex', className)}>
-      {snaps.map((_, index) => label(index)).map((name, index) => (
+      {names.map((name, index) => (
         <button
           key={name}
           type="button"
           aria-label={name}
           aria-current={index === selected}
           onClick={() => api?.scrollTo(index)}
-          className="rounded-full bg-primary/35 transition-all duration-300 aria-current:bg-primary"
-        />
+          className="group grid size-6 place-items-center"
+        >
+          <span
+            className={cn(
+              'rounded-full bg-primary/35 transition-colors duration-300 group-aria-current:bg-primary',
+              dotClassName,
+            )}
+          />
+        </button>
       ))}
     </div>
   )
-}
-
-export function useCarouselIndex() {
-  const { api } = useCarousel()
-  return useSelectedSnap(api).selected
 }
