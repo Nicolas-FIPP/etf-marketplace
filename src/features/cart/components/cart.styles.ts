@@ -8,8 +8,9 @@ export const cart = tv({
       'relative flex items-center justify-between rounded-2xl bg-card pr-4',
       'lg:rounded-none lg:pr-0 [&_output]:text-[17px]',
     ],
-    artwork: 'size-[100px] rounded-2xl lg:size-[70px] lg:rounded-md',
-    name: 'whitespace-nowrap text-label lg:truncate lg:text-base lg:leading-4 lg:font-bold',
+    artwork: 'size-[100px] rounded-2xl max-[359px]:size-20 lg:size-[70px] lg:rounded-md',
+    name: 'line-clamp-2 text-label max-lg:pr-7 lg:truncate lg:text-base lg:leading-4 lg:font-bold',
+    stepper: 'max-lg:absolute max-lg:right-4 max-lg:bottom-3',
     token: 'mt-1.5 text-sm leading-4 text-muted-foreground lg:text-subtle',
     remove:
       'justify-self-start text-primary max-lg:absolute max-lg:top-2 max-lg:right-4 lg:pl-[3px] lg:text-subtle',

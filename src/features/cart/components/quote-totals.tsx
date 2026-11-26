@@ -38,7 +38,7 @@ interface LineProps {
 
 function Line({ label, className, children }: LineProps) {
   return (
-    <div className={cn('flex justify-between text-[15px] leading-5', className)}>
+    <div className={cn('flex justify-between gap-3 text-[15px] leading-5', className)}>
       <dt>{label}</dt>
       <dd>{children}</dd>
     </div>
