@@ -10,16 +10,26 @@ import {
 import type { User } from '@/contracts/auth'
 import { useLogout } from '../mutations'
 
-interface UserMenuProps {
+export interface UserMenuProps {
   user: User
   children: ReactNode
 }
 
-export function UserMenu({ user, children }: UserMenuProps) {
+interface UserMenuContentProps extends UserMenuProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export default function UserMenuContent({
+  user,
+  children,
+  open,
+  onOpenChange,
+}: UserMenuContentProps) {
   const logout = useLogout()
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
