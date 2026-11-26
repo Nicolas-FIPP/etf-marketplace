@@ -1,9 +1,10 @@
+import { renderApp } from './app/render'
 import { env } from './config/env'
+import { markNetworkReady } from './lib/network-ready'
 
-if (env.mocksEnabled) {
-  const { startMocks } = await import('./mocks/browser')
-  await startMocks()
-}
+const mocks = env.mocksEnabled
+  ? import('./mocks/browser').then(({ startMocks }) => startMocks())
+  : Promise.resolve()
 
-const { renderApp } = await import('./app/render')
+mocks.then(markNetworkReady)
 renderApp()
