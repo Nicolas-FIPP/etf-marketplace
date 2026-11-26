@@ -22,7 +22,7 @@ export function MobileHero() {
         <div className={hero.artwork()}>
           <FeaturedSlides size={138} className="size-full rounded-2xl" />
           <img
-            src="/nfts/sage-nomad.webp"
+            src="/nfts/sage-nomad-400.webp"
             alt=""
             width={58}
             height={58}

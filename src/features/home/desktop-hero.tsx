@@ -10,7 +10,7 @@ export function DesktopHero() {
       aria-label="Destaques"
       opts={{ loop: true }}
       plugins={useHeroPlugins()}
-      className="mt-8 hidden items-center justify-between gap-6 pl-10 lg:flex"
+      className="mt-8 flex items-center justify-between gap-6 pl-10"
     >
       <div className="stagger max-w-[600px]">
         <p className="text-sm leading-4 font-bold tracking-widest">Bem-vindo à Kurio</p>
