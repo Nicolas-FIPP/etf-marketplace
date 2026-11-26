@@ -1,30 +1,60 @@
+import { useMemo } from 'react'
 import { OutOfScope } from '@/components/out-of-scope'
+import {
+  autoplay,
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+} from '@/components/ui/carousel'
 import { posts } from './content'
 
+const SLIDE_DELAY = 4500
+
 export function Journal() {
+  const plugins = useMemo(() => [autoplay(SLIDE_DELAY)], [])
+
   return (
-    <section className="hidden lg:block">
-      <h2 className="text-center text-heading">Diário da Cunhagem</h2>
+    <Carousel
+      aria-labelledby="journal-title"
+      opts={{ align: 'start' }}
+      plugins={plugins}
+      className="mt-12 lg:mt-0"
+    >
+      <h2 id="journal-title" className="text-center text-heading">
+        Diário da Cunhagem
+      </h2>
       <p className="mt-3 text-center text-sm leading-[18px] text-muted-foreground">
         Histórias, guias e insights para colecionadores sobre o universo da propriedade
         digital.
       </p>
-      <div className="mt-10 grid grid-cols-4 gap-6 xl:grid-cols-[repeat(4,268px)]">
+      <CarouselContent className="-ml-4 pt-10 lg:-ml-6">
         {posts.map((post) => (
-          <PostCard key={post.title} {...post} />
+          <CarouselItem
+            key={post.title}
+            className="basis-[78%] pl-4 sm:basis-1/2 lg:basis-1/4 lg:pl-6 xl:basis-[292px]"
+          >
+            <PostCard {...post} />
+          </CarouselItem>
         ))}
-      </div>
-    </section>
+      </CarouselContent>
+      <CarouselDots
+        label={(index) => `Artigo ${index + 1}`}
+        className="mt-6 justify-center gap-2 *:size-2"
+      />
+    </Carousel>
   )
 }
 
 function PostCard({ title, text, meta, image }: (typeof posts)[number]) {
   return (
-    <article className="reveal zoom-image rounded-lg bg-card">
+    <article className="reveal zoom-image h-full rounded-lg bg-card">
       <img
         src={`/nfts/${image}.webp`}
         alt=""
         loading="lazy"
+        width={268}
+        height={195}
         className="h-[195px] w-full object-cover object-top"
       />
       <div className="space-y-2 px-4 py-3">
