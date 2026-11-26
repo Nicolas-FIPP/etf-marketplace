@@ -92,9 +92,19 @@
 
 @utility underline-tab {
   @apply border-transparent;
+  background: linear-gradient(var(--color-primary)) bottom / 0 var(--line, 2px) no-repeat;
+  background-origin: border-box;
+  transition:
+    background-size 0.3s ease-out,
+    color 0.2s;
+
+  &:hover {
+    background-size: 35% var(--line, 2px);
+  }
 
   &:is([data-current="true"], [aria-pressed="true"], [data-state="active"]) {
-    @apply border-primary font-bold text-highlight;
+    @apply font-bold text-highlight;
+    background-size: 100% var(--line, 2px);
   }
 }
 

@@ -8,7 +8,7 @@ export function MainNav() {
   return (
     <nav
       aria-label="Principal"
-      className="absolute top-6 bottom-0 left-[31.3%] flex gap-10"
+      className="absolute top-6 bottom-0 left-[31.3%] flex gap-10 [--line:3px]"
     >
       <Link to="/" data-current={!isMarket} className="underline-tab border-b-[3px]">
         Início

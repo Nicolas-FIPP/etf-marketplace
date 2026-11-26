@@ -17,7 +17,11 @@ export function Gallery({ nft }: { nft: Nft }) {
             onClick={() => setSelected(index)}
             className="block rounded-md outline-primary aria-pressed:outline"
           >
-            <img src={src} alt="" className="size-[100px] rounded-md" />
+            <img
+              src={src}
+              alt=""
+              className="size-[100px] rounded-md transition-opacity hover:opacity-80"
+            />
           </button>
         ))}
       </div>

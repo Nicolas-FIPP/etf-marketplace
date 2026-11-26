@@ -5,6 +5,8 @@ export const nftCard = tv({
     art: [
       'relative grid h-[200px] overflow-hidden place-items-center rounded-3xl bg-card p-1',
       'sm:h-[300px] lg:rounded-none',
+      'transition-[translate,box-shadow] duration-300 ease-out',
+      'group-hover:-translate-y-1.5 group-hover:shadow-[0_18px_40px_-18px] group-hover:shadow-primary/50',
     ],
     image: [
       'aspect-square w-full max-w-[250px] rounded-2xl',
