@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { cn } from 'cn'
 import { useMemo } from 'react'
 import {
   autoplay,
@@ -15,9 +16,10 @@ const SLIDE_DELAY = 4000
 interface RelatedNftsProps {
   id: string
   title: string
+  className?: string
 }
 
-export function RelatedNfts({ id, title }: RelatedNftsProps) {
+export function RelatedNfts({ id, title, className }: RelatedNftsProps) {
   const { data: related = [] } = useQuery(relatedNftsQuery(id))
   const plugins = useMemo(() => [autoplay(SLIDE_DELAY)], [])
 
@@ -28,7 +30,7 @@ export function RelatedNfts({ id, title }: RelatedNftsProps) {
       aria-label={title}
       opts={{ align: 'start', slidesToScroll: 'auto', loop: true }}
       plugins={plugins}
-      className="reveal mt-16 lg:mt-24"
+      className={cn('reveal mt-16 lg:mt-24', className)}
     >
       <h2 className="border-b border-secondary pb-3 text-section text-highlight">
         {title}
