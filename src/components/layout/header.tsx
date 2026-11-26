@@ -11,7 +11,7 @@ export function Header() {
   return (
     <header
       data-market={isMarket}
-      className="relative hidden h-[69px] border-b border-secondary data-[market=true]:border-transparent lg:block"
+      className="relative hidden h-[69px] [view-transition-name:site-header] border-b border-secondary data-[market=true]:border-transparent lg:block"
     >
       <div className="flex h-full items-center justify-between pt-6 pb-2.5">
         <Link to="/" className="text-sm font-bold tracking-widest">
