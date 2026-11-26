@@ -15,7 +15,7 @@ interface PurchasePanelProps {
 
 export function PurchasePanel({ nft, edition }: PurchasePanelProps) {
   return (
-    <div className="hidden min-w-0 flex-1 lg:block">
+    <div className="stagger hidden min-w-0 flex-1 lg:block">
       <h1 className="text-heading">{nft.name}</h1>
       <div className="mt-3 flex justify-between border-b border-secondary pb-3">
         <p className="text-price text-highlight">
