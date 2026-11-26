@@ -101,6 +101,8 @@ Os filtros mostram as contagens reais do catálogo, as imagens são quadradas e 
 
 No carrinho, a edição aparece ao lado do token e o contador do ícone soma as quantidades. No mobile, a lixeira foi para o canto do card, porque no Figma ela fica em cima do botão de aumentar. Conexão da carteira e revisão do pedido são diálogos extras que o fluxo exige. No pagamento mobile, a pessoa escolhe entre as carteiras cadastradas e, se não tiver nenhuma, vê o formulário. A opção WalletConnect mostra o nome completo em vez da etiqueta cortada, e a taxa varia com a rede escolhida.
 
+O Figma define só 390 e 1440 px, e o layout foi verificado de 320 a 1440 px. Entre 1024 e 1280 px, a coluna de filtros fica mais estreita e a ordenação desce para baixo das abas. Abaixo de 390 px, o hero mobile, as abas e o card do carrinho reduzem fonte e imagem para caber sem cortar nada.
+
 Perfil, carteiras e confirmação não têm frame mobile e foram reorganizados em uma coluna. Alguns ícones foram substituídos por equivalentes do Lucide e do `react-icons`. Na simulação, a rede do NFT e a rede da carteira são independentes. Os painéis fixos do mobile (resumo do carrinho e barra de compra) só ficam presos em telas com pelo menos 640 px de altura, para não esconder conteúdo com zoom.
 
 ## Limitações conhecidas

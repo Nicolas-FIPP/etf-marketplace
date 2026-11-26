@@ -2,6 +2,8 @@
 
 Frontend do desafio Kurio em React e TypeScript. Não existe backend: toda a API REST e os eventos Socket.IO são simulados pelo MSW dentro do navegador, então o projeto roda igual em desenvolvimento, nos testes e na versão publicada.
 
+A versão publicada está em https://nft-marketplace-nu-taupe.vercel.app. Os dados simulados ficam no `localStorage` de cada navegador, então cada pessoa que abre o link começa com o banco inicial.
+
 ## Como rodar
 
 Você precisa de Node 22 e pnpm 9. Depois de clonar:
