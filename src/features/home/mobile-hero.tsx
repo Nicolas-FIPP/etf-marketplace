@@ -1,27 +1,40 @@
 import { Link } from '@tanstack/react-router'
 import ArrowRightIcon from '@/assets/icons/arrow-right.svg?react'
-import type { slides } from './content'
-import { Dots } from './dots'
+import { Carousel, CarouselDots } from '@/components/ui/carousel'
+import { FeaturedSlides, slideLabel } from './featured-slides'
 import { hero } from './hero.styles'
-import { useSlides } from './use-slides'
+import { useHeroPlugins } from './use-hero-carousel'
 
 export function MobileHero() {
-  const { index, slide, setIndex } = useSlides()
-
   return (
-    <section className={hero.banner()}>
-      <span className={hero.bubble({ class: '-top-8 -left-20' })} />
-      <span className={hero.bubble({ class: '-top-2.5 left-[73px]' })} />
+    <Carousel
+      aria-label="Destaques"
+      opts={{ loop: true }}
+      plugins={useHeroPlugins()}
+      className={hero.banner()}
+    >
+      <span className={hero.bubble({ class: '-top-8 -left-20 animate-drift' })} />
+      <span
+        className={hero.bubble({ class: '-top-2.5 left-[73px] animate-drift-slow' })}
+      />
       <div className="relative flex justify-between px-4 pt-[5px]">
         <Copy />
-        <Artwork {...slide} />
+        <div className={hero.artwork()}>
+          <FeaturedSlides size={138} className="size-full rounded-2xl" />
+          <img
+            src="/nfts/sage-nomad.webp"
+            alt=""
+            width={58}
+            height={58}
+            className="absolute -bottom-2 left-3.5 size-[58px] animate-float rounded-xl"
+          />
+        </div>
       </div>
-      <Dots
-        index={index}
-        onSelect={setIndex}
+      <CarouselDots
+        label={slideLabel}
         className="absolute inset-x-0 bottom-[5px] justify-center gap-1.5 *:size-[7px]"
       />
-    </section>
+    </Carousel>
   )
 }
 
@@ -42,29 +55,6 @@ function Copy() {
       >
         EXPLORAR <ArrowRightIcon />
       </Link>
-    </div>
-  )
-}
-
-function Artwork({ id, name, image }: (typeof slides)[number]) {
-  return (
-    <div className={hero.artwork()}>
-      <img
-        key={id}
-        src={image}
-        alt={`${name}, NFT em destaque`}
-        width={150}
-        height={150}
-        fetchPriority="high"
-        className="size-full animate-in rounded-2xl duration-500 zoom-in-95"
-      />
-      <img
-        src="/nfts/sage-nomad.webp"
-        alt=""
-        width={58}
-        height={58}
-        className="absolute -bottom-2 left-3.5 size-[58px] rounded-xl"
-      />
     </div>
   )
 }

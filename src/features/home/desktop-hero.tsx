@@ -1,44 +1,36 @@
 import { Link } from '@tanstack/react-router'
 import { Button } from '@/components/ui/button'
-import { Dots } from './dots'
-import { useSlides } from './use-slides'
+import { Carousel, CarouselDots } from '@/components/ui/carousel'
+import { FeaturedSlides, slideLabel } from './featured-slides'
+import { useHeroPlugins } from './use-hero-carousel'
 
 export function DesktopHero() {
-  const { index, slide, setIndex } = useSlides()
-
   return (
-    <section className="mt-8 hidden items-center justify-between gap-6 pl-10 lg:flex">
-      <div className="max-w-[600px]">
+    <Carousel
+      aria-label="Destaques"
+      opts={{ loop: true }}
+      plugins={useHeroPlugins()}
+      className="mt-8 hidden items-center justify-between gap-6 pl-10 lg:flex"
+    >
+      <div className="max-w-[600px] *:animate-rise">
         <p className="text-sm leading-4 font-bold tracking-widest">Bem-vindo à Kurio</p>
-        <h1 className="mt-2 text-display">
+        <h1 className="mt-2 text-display delay-75">
           SEJA DONO DO FUTURO <br /> DA ARTE DIGITAL
         </h1>
-        <p className="mt-1 text-body text-muted-foreground">
+        <p className="mt-1 text-body text-muted-foreground delay-150">
           Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte
           digital rara, apoie artistas e tenha uma parte da cultura da internet.
         </p>
-        <Button asChild size="cta" className="mt-8">
+        <Button asChild size="cta" className="mt-8 delay-200">
           <Link to="/" hash="catalogo">
             EXPLORAR
           </Link>
         </Button>
-        <Dots
-          index={index}
-          onSelect={setIndex}
-          className="mt-11 justify-end gap-2 *:size-2"
-        />
+        <CarouselDots label={slideLabel} className="mt-11 justify-end gap-2 *:size-2" />
       </div>
-      <Link to="/nfts/$id" params={{ id: slide.id }}>
-        <img
-          key={slide.id}
-          src={slide.image}
-          alt={`${slide.name}, NFT em destaque`}
-          width={450}
-          height={450}
-          fetchPriority="high"
-          className="size-[450px] animate-in rounded-art duration-500 zoom-in-95"
-        />
-      </Link>
-    </section>
+      <div className="w-[450px] shrink-0 animate-float">
+        <FeaturedSlides size={450} className="size-[450px] rounded-art" />
+      </div>
+    </Carousel>
   )
 }
