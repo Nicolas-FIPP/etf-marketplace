@@ -47,7 +47,8 @@ export function RelatedNfts({ id, title, className }: RelatedNftsProps) {
       </CarouselContent>
       <CarouselDots
         label={(index) => `Grupo ${index + 1}`}
-        className="mt-8 justify-center gap-2 *:size-3"
+        className="mt-7 justify-center"
+        dotClassName="size-3"
       />
     </Carousel>
   )

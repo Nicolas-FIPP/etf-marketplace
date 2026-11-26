@@ -26,7 +26,11 @@ export function DesktopHero() {
             EXPLORAR
           </Link>
         </Button>
-        <CarouselDots label={slideLabel} className="mt-11 justify-end gap-2 *:size-2" />
+        <CarouselDots
+          label={slideLabel}
+          className="mt-9 -mr-2 justify-end"
+          dotClassName="size-2"
+        />
       </div>
       <div className="w-[450px] shrink-0 animate-float">
         <FeaturedSlides size={450} className="size-[450px] rounded-art" />

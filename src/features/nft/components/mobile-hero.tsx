@@ -48,7 +48,8 @@ export function MobileHero({ nft }: { nft: Nft }) {
         </CarouselContent>
         <CarouselDots
           label={(index) => `Imagem ${index + 1}`}
-          className="absolute inset-x-0 bottom-[60px] justify-center gap-[7px] *:size-[7px]"
+          className="absolute inset-x-0 bottom-[52px] justify-center"
+          dotClassName="size-[7px]"
         />
       </Carousel>
     </div>
