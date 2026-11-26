@@ -9,7 +9,7 @@ export const hero = tv({
     bubble: 'absolute size-[248px] rounded-full bg-primary/15',
     artwork: [
       'relative mt-[5px] size-[138px] shrink-0',
-      'max-[413px]:-mr-2 max-[413px]:size-[122px]',
+      'max-[413px]:-mr-2 max-[413px]:size-[min(122px,calc(100vw-238px))]',
     ],
   },
 })()
