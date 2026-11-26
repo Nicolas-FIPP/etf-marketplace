@@ -6,6 +6,7 @@ import type { NftPage } from '@/contracts/nft'
 import { NftCard, NftCardSkeleton } from './nft-card'
 
 const SKELETONS = 9
+const ABOVE_THE_FOLD = 3
 
 const grid = tv({
   base: ['nft-grid transition-opacity duration-300 max-sm:pb-8', 'aria-busy:opacity-60'],
@@ -40,7 +41,7 @@ export function NftGrid({ query }: { query: UseQueryResult<NftPage> }) {
           style={{ animationDelay: `${index * 40}ms` }}
           className="animate-rise max-sm:even:translate-y-8"
         >
-          <NftCard nft={nft} />
+          <NftCard nft={nft} priority={index < ABOVE_THE_FOLD} />
         </li>
       ))}
     </ul>
