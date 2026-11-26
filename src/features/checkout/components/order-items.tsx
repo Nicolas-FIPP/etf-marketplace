@@ -1,6 +1,7 @@
 import Big from 'big.js'
 import { Price } from '@/components/price'
 import type { CartItem } from '@/contracts/cart'
+import { thumbnail } from '@/lib/nft-image'
 
 export function OrderItems({ items }: { items: CartItem[] }) {
   return (
@@ -12,7 +13,7 @@ export function OrderItems({ items }: { items: CartItem[] }) {
       <ul className="mt-3 space-y-3">
         {items.map(({ id, nft, quantity }) => (
           <li key={id} className="flex items-center gap-[5px] bg-card pr-2.5 pl-1">
-            <img src={nft.image} alt="" className="size-[70px] rounded-md" />
+            <img src={thumbnail(nft.image)} alt="" className="size-[70px] rounded-md" />
             <div className="min-w-0 flex-1">
               <h3 className="truncate text-base leading-[22px] font-medium">
                 {nft.name}

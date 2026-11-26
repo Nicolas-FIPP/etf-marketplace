@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Nft } from '@/contracts/nft'
+import { thumbnail } from '@/lib/nft-image'
 import { Artwork } from './artwork'
 
 export function Gallery({ nft }: { nft: Nft }) {
@@ -18,7 +19,7 @@ export function Gallery({ nft }: { nft: Nft }) {
             className="block rounded-md outline-primary aria-pressed:outline"
           >
             <img
-              src={src}
+              src={thumbnail(src)}
               alt=""
               className="size-[100px] rounded-md transition-opacity hover:opacity-80"
             />
