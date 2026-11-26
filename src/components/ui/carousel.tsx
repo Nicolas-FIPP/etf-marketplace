@@ -103,12 +103,13 @@ interface CarouselDotsProps {
 export function CarouselDots({ label, className }: CarouselDotsProps) {
   const { api } = useCarousel()
   const { selected, snaps } = useSelectedSnap(api)
+  const names = snaps.map((_, index) => label(index))
 
-  if (snaps.length < 2) return null
+  if (names.length < 2) return null
 
   return (
     <div className={cn('flex', className)}>
-      {snaps.map((_, index) => label(index)).map((name, index) => (
+      {names.map((name, index) => (
         <button
           key={name}
           type="button"
@@ -120,9 +121,4 @@ export function CarouselDots({ label, className }: CarouselDotsProps) {
       ))}
     </div>
   )
-}
-
-export function useCarouselIndex() {
-  const { api } = useCarousel()
-  return useSelectedSnap(api).selected
 }
