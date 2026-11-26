@@ -1,6 +1,8 @@
 import { expect, type Page, test } from '@playwright/test'
 import { fillLogin } from './helpers'
 
+test.use({ reducedMotion: 'reduce' })
+
 async function ready(page: Page, text: string) {
   await expect(page.getByText(text).filter({ visible: true }).first()).toBeVisible()
   await page.evaluate(() => document.fonts.ready)

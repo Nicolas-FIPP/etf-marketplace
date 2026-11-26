@@ -1,9 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import HeartIcon from '@/assets/icons/heart-outline.svg?react'
+import {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+} from '@/components/ui/carousel'
 import type { Nft } from '@/contracts/nft'
 import { FavoriteButton } from '@/features/favorites/favorite-button'
-
 import { nftTransition } from '@/lib/nft-transition'
 
 export function MobileHero({ nft }: { nft: Nft }) {
@@ -25,12 +30,27 @@ export function MobileHero({ nft }: { nft: Nft }) {
           <HeartIcon className="size-4" />
         </FavoriteButton>
       </div>
-      <img
-        src={nft.image}
-        style={nftTransition(nft.id)}
-        alt={nft.name}
-        className="mx-auto mt-2 aspect-square w-full max-w-[460px] rounded-t-3xl"
-      />
+      <Carousel aria-label="Galeria" className="mx-auto mt-2 max-w-[460px]">
+        <CarouselContent className="rounded-t-3xl">
+          {nft.gallery.map(({ id, src }, index) => (
+            <CarouselItem key={id}>
+              <img
+                src={src}
+                style={index === 0 ? nftTransition(nft.id) : undefined}
+                alt={`${nft.name}, imagem ${index + 1} de ${nft.gallery.length}`}
+                width={460}
+                height={460}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                className="aspect-square w-full rounded-t-3xl"
+              />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselDots
+          label={(index) => `Imagem ${index + 1}`}
+          className="absolute inset-x-0 bottom-[60px] justify-center gap-[7px] *:size-[7px]"
+        />
+      </Carousel>
     </div>
   )
 }

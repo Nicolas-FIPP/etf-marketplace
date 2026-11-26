@@ -14,13 +14,14 @@ export function Artwork({ nftId, name, image }: ArtworkProps) {
     <Dialog>
       <div className="relative mt-0.5 size-[444px] rounded-md bg-card p-5">
         <img
+          key={image}
           src={image}
           style={nftTransition(nftId)}
           alt={name}
           width={404}
           height={404}
           fetchPriority="high"
-          className="size-full rounded-3xl"
+          className="size-full animate-in rounded-3xl duration-300 fade-in"
         />
         <DialogTrigger
           aria-label="Ampliar imagem"
