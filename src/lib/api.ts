@@ -1,6 +1,7 @@
 import axios, { isAxiosError } from 'axios'
 import { apiErrorSchema } from '@/contracts/error'
 import { expireSession, sessionStore } from '@/features/auth/session-store'
+import { networkReady } from './network-ready'
 
 export const api = axios.create({
   baseURL: '/api',
@@ -18,7 +19,8 @@ export function getApiError(error: unknown) {
   return apiErrorSchema.safeParse(body).data
 }
 
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
+  await networkReady
   const authorization = bearer()
   if (authorization) config.headers.set('Authorization', authorization)
   config.headers.set('X-Guest-Id', sessionStore.getState().guestId)

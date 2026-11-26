@@ -30,7 +30,7 @@ function RootLayout() {
   const hasBottomSheet = useIsMarket()
 
   return (
-    <div className="mx-auto max-w-[1248px] px-6 pb-32 lg:pb-6">
+    <div className="mx-auto max-w-[1248px] px-6 pb-40 lg:pb-6">
       <Header />
       <main className="flow-root">
         <Outlet />

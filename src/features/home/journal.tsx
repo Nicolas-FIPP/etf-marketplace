@@ -7,6 +7,7 @@ import {
   CarouselDots,
   CarouselItem,
 } from '@/components/ui/carousel'
+import { thumbnail } from '@/lib/nft-image'
 import { posts } from './content'
 
 const SLIDE_DELAY = 4500
@@ -50,7 +51,7 @@ function PostCard({ title, text, meta, image }: (typeof posts)[number]) {
   return (
     <article className="reveal zoom-image h-full rounded-lg bg-card">
       <img
-        src={`/nfts/${image}.webp`}
+        src={thumbnail(`/nfts/${image}.webp`)}
         alt=""
         loading="lazy"
         width={268}

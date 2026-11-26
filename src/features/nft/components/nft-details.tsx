@@ -12,7 +12,7 @@ export function NftDetails({ nft }: { nft: Nft }) {
   const edition = useEdition(nft)
 
   return (
-    <article>
+    <article className="pinned:pb-12">
       <nav
         aria-label="Trilha"
         className="mt-8 mb-3 hidden text-[15px] leading-4 font-bold lg:block"

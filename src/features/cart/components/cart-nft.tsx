@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import type { CartItem } from '@/contracts/cart'
 import type { Edition } from '@/contracts/nft'
+import { thumbnail } from '@/lib/nft-image'
 import { cart } from './cart.styles'
 import { StockWarning } from './stock-warning'
 
@@ -20,7 +21,7 @@ export function CartNft({ item, edition, children }: CartNftProps) {
       params={{ id: nft.id }}
       className="flex min-w-0 items-center gap-[9px] lg:gap-4"
     >
-      <img src={nft.image} alt={nft.name} className={cart.artwork()} />
+      <img src={thumbnail(nft.image)} alt={nft.name} className={cart.artwork()} />
       <div className="min-w-0">
         <h2 className={cart.name()}>{nft.name}</h2>
         <p className={cart.token()}>

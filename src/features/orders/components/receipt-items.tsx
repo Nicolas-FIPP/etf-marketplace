@@ -1,5 +1,6 @@
 import { Price } from '@/components/price'
 import type { OrderItem } from '@/contracts/order'
+import { thumbnail } from '@/lib/nft-image'
 import { receipt } from './receipt.styles'
 
 export function ReceiptItems({ items }: { items: OrderItem[] }) {
@@ -18,7 +19,7 @@ export function ReceiptItems({ items }: { items: OrderItem[] }) {
           <li key={item.id} className={receipt.row()}>
             <div className="flex min-w-0 items-center gap-3">
               <img
-                src={item.image}
+                src={thumbnail(item.image)}
                 alt=""
                 className="size-12 rounded-md sm:size-[70px]"
               />

@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { tv } from 'tailwind-variants/lite'
 import ArrowRightIcon from '@/assets/icons/arrow-right.svg?react'
 import { Button } from '@/components/ui/button'
+import { thumbnail } from '@/lib/nft-image'
 import { promos } from './content'
 
 const promo = tv({
@@ -25,7 +26,7 @@ function PromoCard({ title, text, image, tab }: (typeof promos)[number]) {
   return (
     <article className="reveal zoom-image relative flex h-[250px] overflow-hidden rounded-lg bg-card">
       <img
-        src={image}
+        src={thumbnail(image)}
         alt=""
         loading="lazy"
         className="w-[287px] rounded-art object-cover"

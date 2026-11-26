@@ -21,7 +21,11 @@ export function Cart() {
         <CartTable items={items} />
         <CartSummary />
       </div>
-      <RelatedNfts id={first.nft.id} title="Colecionadores também viram" />
+      <RelatedNfts
+        id={first.nft.id}
+        title="Colecionadores também viram"
+        className="max-lg:hidden"
+      />
     </>
   )
 }

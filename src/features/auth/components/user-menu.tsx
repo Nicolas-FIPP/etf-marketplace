@@ -1,39 +1,18 @@
-import { Link } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import type { User } from '@/contracts/auth'
-import { useLogout } from '../mutations'
+import { Slot } from 'radix-ui'
+import { lazy, Suspense, useState } from 'react'
+import type { UserMenuProps } from './user-menu-content'
 
-interface UserMenuProps {
-  user: User
-  children: ReactNode
-}
+const UserMenuContent = lazy(() => import('./user-menu-content'))
 
 export function UserMenu({ user, children }: UserMenuProps) {
-  const logout = useLogout()
+  const [open, setOpen] = useState(false)
+  const pendingTrigger = <Slot.Root onClick={() => setOpen(true)}>{children}</Slot.Root>
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
-        <DropdownMenuItem asChild>
-          <Link to="/perfil">Meu perfil</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/carteiras">Carteiras</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/favoritos">Lista de interesse</Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => logout.mutate()}>Sair</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Suspense fallback={pendingTrigger}>
+      <UserMenuContent user={user} open={open} onOpenChange={setOpen}>
+        {children}
+      </UserMenuContent>
+    </Suspense>
   )
 }
