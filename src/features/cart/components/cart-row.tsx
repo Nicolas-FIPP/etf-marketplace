@@ -17,19 +17,21 @@ export function CartRow({ item }: { item: CartItem }) {
   return (
     <article className={cart.row({ class: cart.columns() })}>
       <CartNft item={item} edition={edition}>
-        <p className="mt-[18px] text-lg leading-4 font-bold text-highlight lg:hidden">
+        <p className="mt-[18px] text-lg leading-4 font-bold whitespace-nowrap text-highlight max-[359px]:text-base lg:hidden">
           <Price value={total} />
         </p>
       </CartNft>
       <p className="hidden leading-4 font-bold text-muted-foreground lg:block">
         <Price value={nft.price} />
       </p>
-      <QuantityStepper
-        size="cart-step"
-        quantity={quantity}
-        available={edition?.available ?? 0}
-        onChange={setQuantity.mutate}
-      />
+      <div className={cart.stepper()}>
+        <QuantityStepper
+          size="cart-step"
+          quantity={quantity}
+          available={edition?.available ?? 0}
+          onChange={setQuantity.mutate}
+        />
+      </div>
       <p className="hidden leading-4 font-bold text-highlight lg:block">
         <Price value={total} />
       </p>

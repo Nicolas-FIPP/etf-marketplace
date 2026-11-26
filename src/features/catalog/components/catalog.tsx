@@ -17,7 +17,7 @@ export function Catalog() {
     <section
       id="catalogo"
       aria-labelledby="catalogo-titulo"
-      className="scroll-mt-24 lg:grid lg:grid-cols-[310px_1fr] lg:gap-12"
+      className="scroll-mt-24 lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[310px_minmax(0,1fr)] xl:gap-12"
     >
       <h2 id="catalogo-titulo" className="sr-only">
         Catálogo

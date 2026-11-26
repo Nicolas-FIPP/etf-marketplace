@@ -41,9 +41,9 @@ export function MobileHero() {
 
 function Copy() {
   return (
-    <div className="w-[190px] shrink-0">
+    <div className="w-[190px] shrink-0 max-[389px]:w-[160px]">
       <p className="text-xs leading-5 font-medium">Bem-vindo à Kurio</p>
-      <h1 className="mt-0.5 text-subtitle leading-[29px]">
+      <h1 className="mt-0.5 text-subtitle leading-[29px] max-[359px]:text-base max-[359px]:leading-6">
         SEJA DONO DA CULTURA DIGITAL
       </h1>
       <p className="mt-1.5 text-xs leading-[18px] text-muted-foreground">

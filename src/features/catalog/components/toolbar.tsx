@@ -6,7 +6,7 @@ import { SortSelect } from './sort-select'
 
 const list = tv({
   base: [
-    'flex gap-4 text-sm whitespace-nowrap',
+    'flex gap-4 text-sm whitespace-nowrap max-[389px]:gap-3 max-[389px]:text-xs',
     'lg:gap-5 lg:text-[15px] lg:font-medium',
     '[&>:first-child]:max-lg:-mr-3',
   ],
@@ -16,7 +16,7 @@ export function Toolbar() {
   const { filters, updateFilters } = useCatalogFilters()
 
   return (
-    <div className="flex h-5 items-center justify-between lg:h-[18px]">
+    <div className="flex h-5 flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:h-auto xl:h-[18px]">
       <div className={list()}>
         {tabs.map((tab) => (
           <button
